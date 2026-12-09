@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>津浦鐵道大逃殺：〈背影〉浦口爭霸戰</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #f2e6cf;
+      --paper-bamboo: #e8d5b5;
+      --paper-card: #dfd0b4;
+      --paper-light: #faf3e4;
+      --cinnabar: #8b261d;
+      --cinnabar-dark: #631811;
+      --seal-red: #a6261c;
+      --railway-green: #28463b;
+      --railway-dark: #1a2e27;
+      --bronze-gold: #b58b4b;
+      --gold-bright: #f4d68c;
+      --walnut: #3b281c;
+      --ink-black: #221a14;
+      --ink-brown: #594230;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', 'BiauKai', 'DFKai-SB', '標楷體', serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-black);
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+    }
+
+    body.pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      overflow: hidden !important;
+    }
+
+    /* 陳年宣紙與舊報紙紋理 */
+    .paper-texture {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(34, 26, 20, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(139, 38, 29, 0.04) 1px, transparent 0),
+        linear-gradient(90deg, rgba(59, 40, 28, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(59, 40, 28, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px, 32px 32px, 48px 48px, 48px 48px;
+      background-position: 0 0, 10px 14px, 0 0, 0 0;
+    }
+
+    /* 民國核桃木與古銅金雙線框 */
+    .vintage-frame {
+      border: 4px solid var(--walnut);
+      outline: 2px solid var(--bronze-gold);
+      outline-offset: -8px;
+      box-shadow: 0 14px 36px rgba(34, 26, 20, 0.28), inset 0 0 28px rgba(181, 139, 75, 0.16);
+      position: relative;
+    }
+
+    /* 四角落民國回字紋裝飾 */
+    .corner-fret::before,
+    .corner-fret::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: var(--cinnabar);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .corner-fret::before {
+      top: 9px;
+      left: 9px;
+      border-width: 3px 0 0 3px;
+      box-shadow: inset 4px 4px 0 -1px var(--bronze-gold);
+    }
+    .corner-fret::after {
+      bottom: 9px;
+      right: 9px;
+      border-width: 0 3px 3px 0;
+      box-shadow: inset -4px -4px 0 -1px var(--bronze-gold);
+    }
+
+    /* 朱砂篆刻方印 */
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--seal-red);
+      color: var(--seal-red);
+      background-color: rgba(166, 38, 28, 0.08);
+      border-radius: 3px;
+      transform: rotate(-6deg);
+      box-shadow: inset 0 0 0 1px rgba(166, 38, 28, 0.35);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    /* 16 站津浦鐵道大富翁車站節點 */
+    .station-node {
+      position: relative;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 4px 0 var(--walnut), 0 6px 12px rgba(34, 26, 20, 0.2);
+    }
+    .station-node:hover {
+      transform: translateY(-2px) scale(1.03);
+      z-index: 15;
+    }
+    .station-node:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 1px 0 var(--walnut);
+    }
+    /* 轉盤跑燈閃爍高亮 */
+    .station-roulette-active {
+      transform: scale(1.08) !important;
+      z-index: 25 !important;
+      border-color: #f4d68c !important;
+      background: linear-gradient(135deg, #8b261d 0%, #b58b4b 100%) !important;
+      color: #faf3e4 !important;
+      box-shadow: 0 0 0 4px #f4d68c, 0 0 26px rgba(166, 38, 28, 0.9) !important;
+    }
+    .station-roulette-active * {
+      color: #faf3e4 !important;
+    }
+
+    /* 核桃木組牌與黃銅角釘 */
+    .wood-plaque {
+      background: linear-gradient(180deg, #f8efe0 0%, #e4d0ae 100%);
+      border: 2.5px solid var(--walnut);
+      box-shadow: inset 0 0 0 1px rgba(181, 139, 75, 0.6), 0 3px 6px rgba(34, 26, 20, 0.18);
+      position: relative;
+    }
+    .brass-rivet {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #f7e1a5, #966722);
+      border: 1px solid #3b281c;
+      position: absolute;
+    }
+    @keyframes teamGlow {
+      0%, 100% { box-shadow: 0 0 0 3px #f4d68c, 0 0 14px rgba(166, 38, 28, 0.7); }
+      50% { box-shadow: 0 0 0 5px #a6261c, 0 0 22px rgba(244, 214, 140, 0.95); }
+    }
+    .team-active {
+      animation: teamGlow 1.3s infinite ease-in-out;
+      transform: translateY(-3px) scale(1.03);
+      z-index: 10;
+    }
+
+    /* 畫面強烈震動（答錯 / 踩雷） */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-10px, -4px) rotate(-0.6deg); }
+      30% { transform: translate(10px, 4px) rotate(0.6deg); }
+      45% { transform: translate(-8px, 3px) rotate(-0.4deg); }
+      60% { transform: translate(8px, -3px) rotate(0.4deg); }
+      75% { transform: translate(-4px, 2px); }
+    }
+    .shake-now {
+      animation: screenShake 0.45s ease-in-out;
+    }
+
+    /* 最後 8 秒全畫面微紅警報 */
+    @keyframes urgentPulse {
+      0%, 100% { box-shadow: inset 0 0 0 0 rgba(166, 38, 28, 0); }
+      50% { box-shadow: inset 0 0 54px 16px rgba(166, 38, 28, 0.72); }
+    }
+    .urgent-edge-active {
+      animation: urgentPulse 0.65s infinite ease-in-out;
+    }
+
+    /* 彈窗進場與 3D 密電翻牌 */
+    @keyframes modalIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes flip3D {
+      0% { opacity: 0; transform: perspective(1000px) rotateY(90deg) scale(0.85); }
+      60% { opacity: 1; transform: perspective(1000px) rotateY(-12deg) scale(1.04); }
+      100% { opacity: 1; transform: perspective(1000px) rotateY(0deg) scale(1); }
+    }
+    .card-flip-3d {
+      animation: flip3D 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 戰鬥浮動跳字 (+100! / -200!) */
+    @keyframes floatPop {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -20px) scale(1.2); }
+      80% { opacity: 1; transform: translate(-50%, -65px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(0.9); }
+    }
+    .combat-float {
+      position: fixed;
+      left: 50%;
+      top: 42%;
+      z-index: 140;
+      pointer-events: none;
+      font-weight: 900;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 2px #fff;
+      animation: floatPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 全螢幕高光賽事大字幕 */
+    @keyframes bannerZoom {
+      0% { opacity: 0; transform: scale(0.5) skewX(-6deg); }
+      18% { opacity: 1; transform: scale(1.08) skewX(-6deg); }
+      82% { opacity: 1; transform: scale(1) skewX(-6deg); }
+      100% { opacity: 0; transform: scale(1.15) skewX(-6deg); }
+    }
+    .big-callout {
+      animation: bannerZoom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 蒸汽火車頭冒煙動畫 */
+    @keyframes steamPuff {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.85; }
+      100% { transform: translate(-18px, -22px) scale(1.5); opacity: 0; }
+    }
+    .steam-1 { animation: steamPuff 1.6s infinite ease-out; }
+    .steam-2 { animation: steamPuff 1.6s infinite ease-out 0.55s; }
+    .steam-3 { animation: steamPuff 1.6s infinite ease-out 1.1s; }
+
+    /* 戰報跑馬燈 */
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: tickerMove 24s linear infinite;
+    }
+
+    /* 填空空格與課文高光 */
+    .fill-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 100px;
+      height: 44px;
+      padding: 0 12px;
+      margin: 0 5px;
+      border-bottom: 4px solid var(--seal-red);
+      background-color: var(--paper-light);
+      border-radius: 6px;
+      font-weight: 900;
+      color: var(--ink-black);
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+    .fill-slot.filled {
+      background-color: var(--cinnabar);
+      color: var(--paper-light);
+      border-bottom-color: var(--cinnabar-dark);
+    }
+    .quote-highlight {
+      background: linear-gradient(180deg, transparent 50%, rgba(166, 38, 28, 0.28) 50%);
+      color: #8b261d;
+      font-weight: 900;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 音樂音浪 */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+    .eq-bar { width: 3px; background-color: #f4d68c; border-radius: 2px; height: 4px; }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqJump 0.4s infinite ease-in-out alternate; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqJump 0.3s infinite ease-in-out alternate 0.1s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqJump 0.46s infinite ease-in-out alternate 0.2s; }
+    @keyframes eqJump { 0% { height: 3px; } 100% { height: 13px; } }
+
+    /* 彩帶粒子 */
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 150;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(720deg); opacity: 0.7; }
+    }
+
+    /* 黃銅大按鈕發光 */
+    @keyframes brassPulse {
+      0%, 100% { box-shadow: 0 6px 0 #3b281c, 0 0 18px rgba(181, 139, 75, 0.55); }
+      50% { box-shadow: 0 6px 0 #3b281c, 0 0 30px rgba(244, 214, 140, 0.95); }
+    }
+    .brass-btn-pulse {
+      animation: brassPulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="paper-texture h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- 最後 8 秒全畫面微紅警報層 -->
+  <div id="urgent-overlay" class="hidden fixed inset-0 z-[70] pointer-events-none urgent-edge-active"></div>
+
+  <!-- 全螢幕高光賽事大字幕（閃電秒殺、連勝、踩雷） -->
+  <div id="callout-layer" class="hidden fixed inset-0 z-[130] pointer-events-none flex items-center justify-center">
+    <div id="callout-box" class="big-callout px-10 py-5 rounded-2xl border-4 border-[#f4d68c] shadow-2xl text-center">
+      <div id="callout-title" class="text-4xl md:text-6xl font-black text-[#faf3e4] tracking-wider drop-shadow"></div>
+      <div id="callout-sub" class="text-xl md:text-2xl font-bold text-[#f4d68c] mt-1"></div>
+    </div>
+  </div>
+
+  <!-- 底部復古宣紙提示條 -->
+  <div id="toast-banner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[140] px-6 py-2.5 rounded-lg bg-[#faf3e4] text-[#221a14] border-2 border-[#8b261d] outline outline-1 outline-[#b58b4b] -outline-offset-4 font-black text-sm md:text-base shadow-2xl"></div>
+
+  <!-- ==================== 1. 民國報頭開始大廳 ==================== -->
+  <section id="start-screen" class="fixed inset-0 z-50 paper-texture flex items-center justify-center p-4">
+    <div class="max-w-5xl w-full bg-[#faf3e4] vintage-frame corner-fret rounded-xl p-6 md:p-8 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-[#8b261d] via-[#b58b4b] to-[#28463b]"></div>
+
+      <!-- 報頭頂欄 -->
+      <div class="border-b-2 border-[#3b281c] pb-2.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded bg-[#28463b] text-[#f4d68c] font-black text-xs md:text-sm tracking-widest border border-[#b58b4b]">
+            民國十四年・津浦鐵路十六站爭霸
+          </span>
+          <span class="text-xs md:text-sm font-bold text-[#594230]">翰林版國一國文第五課〈背影〉熟讀前測</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="seal-stamp px-2 py-0.5 text-xs">背影</span>
+          <span class="seal-stamp px-2 py-0.5 text-xs">爭霸</span>
+          <span class="seal-stamp px-2 py-0.5 text-xs">甲等</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row items-center gap-6">
+        <!-- 左側蒸汽火車徽章 -->
+        <div class="flex-shrink-0 flex flex-col items-center">
+          <div class="w-36 h-36 md:w-44 md:h-44 rounded-full bg-[#28463b] border-4 border-[#b58b4b] flex items-center justify-center shadow-xl relative">
+            <svg viewBox="0 0 120 120" class="w-28 h-28 md:w-32 md:h-32">
+              <circle cx="38" cy="24" r="6" fill="#faf3e4" class="steam-1"/>
+              <circle cx="48" cy="18" r="8" fill="#faf3e4" class="steam-2"/>
+              <circle cx="60" cy="14" r="9" fill="#faf3e4" class="steam-3"/>
+              <rect x="33" y="34" width="12" height="18" rx="2" fill="#b58b4b"/>
+              <rect x="22" y="48" width="56" height="34" rx="5" fill="#8b261d"/>
+              <rect x="64" y="34" width="34" height="48" rx="4" fill="#1a2e27"/>
+              <rect x="71" y="42" width="20" height="16" rx="2" fill="#faf3e4"/>
+              <rect x="22" y="64" width="76" height="5" fill="#b58b4b"/>
+              <circle cx="38" cy="86" r="10" fill="#b58b4b" stroke="#faf3e4" stroke-width="3"/>
+              <circle cx="62" cy="86" r="10" fill="#b58b4b" stroke="#faf3e4" stroke-width="3"/>
+              <circle cx="84" cy="86" r="10" fill="#b58b4b" stroke="#faf3e4" stroke-width="3"/>
+              <rect x="10" y="98" width="100" height="4" rx="2" fill="#b58b4b"/>
+            </svg>
+            <div class="absolute -bottom-2 -right-2 w-14 h-14 bg-[#faf3e4] rounded-full border-4 border-[#a6261c] flex items-center justify-center shadow-lg text-2xl">
+              🍊
+            </div>
+          </div>
+          <span class="mt-3 px-4 py-1 rounded bg-gradient-to-b from-[#8b261d] to-[#631811] text-[#f4d68c] font-black text-sm tracking-widest border border-[#b58b4b]">
+            徐州 → 南京 → 浦口 → 北京
+          </span>
+        </div>
+
+        <!-- 右側標題與規則選項 -->
+        <div class="flex-1 w-full text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#e8d5b5] border border-[#b58b4b] text-[#8b261d] font-black text-xs md:text-sm mb-2">
+            <span>🎲 鐵道跑燈抽站</span><span>｜</span><span>⚡ 5秒閃電秒殺</span><span>｜</span><span>💣 8張惡魔密電</span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-black text-[#221a14] leading-tight tracking-wide">
+            津浦鐵道大逃殺：<span class="text-[#8b261d]">〈背影〉</span>浦口爭霸戰
+          </h1>
+          <p class="mt-2 text-sm md:text-base text-[#594230] font-bold leading-relaxed">
+            八組爭霸十六站！答對 <strong class="text-[#28463b]">+100 分</strong>（前5秒秒殺 +50、連勝再加碼），答錯重罰 <strong class="text-[#a6261c]">-200 分</strong>！其中 <strong class="text-[#8b261d]">8 站暗藏超壞緊急密電</strong>（雙倍慘案、靈魂大交換、浦口大搶案、強制甩鍋…），隨時引爆全場逆轉！
+          </p>
+
+          <!-- 起始籌碼與音樂設定 -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3">
+              <div class="text-sm font-black text-[#28463b] mb-2">💰 選擇起始籌碼模式</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="chip-opt-0" onclick="setStartScore(0)" class="py-2 px-2 rounded-lg font-black text-sm border-2 transition bg-[#faf3e4] text-[#221a14] border-[#b58b4b]">
+                  0 分白手起家
+                </button>
+                <button id="chip-opt-500" onclick="setStartScore(500)" class="py-2 px-2 rounded-lg font-black text-sm border-2 transition bg-[#28463b] text-[#f4d68c] border-[#28463b]">
+                  500 分大富翁籌碼
+                </button>
+              </div>
+              <div class="text-xs text-[#594230] font-bold mt-1.5">500分籌碼模式讓搶分、扣分與靈魂交換更有感！</div>
+            </div>
+
+            <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3 flex flex-col justify-between">
+              <div class="text-sm font-black text-[#28463b] mb-1.5">🎵 戰場留聲機配樂</div>
+              <div class="flex flex-wrap gap-2">
+                <button id="start-bgm-btn" onclick="BGMManager.togglePlay()" class="flex-1 py-2 px-3 rounded-lg bg-[#28463b] hover:bg-[#1a2e27] text-[#faf3e4] font-bold text-sm transition cursor-pointer">
+                  ▶️ 試聽配樂
+                </button>
+                <button id="start-mp3-btn" onclick="BGMManager.triggerImport()" class="flex-1 py-2 px-3 rounded-lg bg-[#8b261d] hover:bg-[#a6261c] text-[#f4d68c] font-bold text-sm transition cursor-pointer truncate">
+                  💿 匯入/換MP3
+                </button>
+              </div>
+              <div id="start-bgm-label" class="text-xs text-[#594230] font-bold mt-1.5 truncate">目前：⚡ 浦口極速追擊（144 BPM）</div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end">
+            <button onclick="startGame()" class="w-full sm:w-auto px-12 py-4 rounded-xl bg-gradient-to-b from-[#8b261d] to-[#631811] hover:from-[#a6261c] hover:to-[#7a1d15] text-[#faf3e4] font-black text-2xl shadow-[0_5px_0_#3b281c] active:translate-y-1 transition tracking-widest border-2 border-[#f4d68c] cursor-pointer">
+              🚂 鳴笛開戰！進入津浦鐵道
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 主遊戲畫面（16:9 100vh 一屏呈現） ==================== -->
+  <div id="main-game" class="hidden h-screen w-screen flex flex-col overflow-hidden">
+    <!-- 頂部工具列 -->
+    <header class="relative z-30 bg-gradient-to-r from-[#631811] via-[#8b261d] to-[#631811] text-[#faf3e4] px-3 md:px-4 py-1.5 flex items-center justify-between gap-2 border-b-2 border-[#b58b4b] shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-[#faf3e4] border-2 border-[#a6261c] flex items-center justify-center font-black text-lg text-[#a6261c] shrink-0 shadow">
+          背
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-black text-base md:text-xl tracking-wider leading-none truncate">
+            津浦鐵道大逃殺：<span class="text-[#f4d68c]">〈背影〉</span>浦口爭霸戰
+          </h1>
+          <div class="text-xs text-[#f2e6cf] mt-0.5 flex items-center gap-2 font-bold">
+            <span>攻克進度：<strong id="progress-text" class="text-[#f4d68c]">0 / 16</strong></span>
+            <span>｜</span>
+            <span id="turn-indicator" class="text-[#f4d68c]">目前作答：第 1 組</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 控場快捷鍵 -->
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="btn-bgm-toggle" onclick="BGMManager.togglePlay()" class="px-2.5 py-1.5 rounded-lg bg-[#28463b] hover:bg-[#1a2e27] text-[#faf3e4] text-xs md:text-sm font-black border border-[#f4d68c] transition flex items-center gap-1.5 cursor-pointer">
+          <span id="header-eq" class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+          <span id="btn-bgm-label">音樂：播放</span>
+        </button>
+        <button id="btn-quick-mp3" onclick="BGMManager.triggerImport()" class="px-2.5 py-1.5 rounded-lg bg-[#2d6a4f] hover:bg-[#23543e] text-[#faf3e4] text-xs md:text-sm font-black border border-[#f4d68c] transition cursor-pointer max-w-[160px] truncate">
+          💿 匯入/換MP3
+        </button>
+        <button id="btn-bgm-duck" onclick="BGMManager.toggleDuck()" class="px-2.5 py-1.5 rounded-lg bg-[#3b281c] hover:bg-[#523828] text-[#faf3e4] text-xs md:text-sm font-bold border border-[#b58b4b] transition cursor-pointer">
+          🗣️ 講解降音
+        </button>
+        <button onclick="openMusicPanel()" class="px-2.5 py-1.5 rounded-lg bg-[#3b281c] hover:bg-[#523828] text-[#f4d68c] text-xs md:text-sm font-bold border border-[#b58b4b] transition cursor-pointer">
+          🎵 音樂台
+        </button>
+        <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-lg bg-[#b58b4b] hover:bg-[#9c7338] text-[#221a14] text-xs md:text-sm font-black border border-[#f4d68c] transition cursor-pointer shadow">
+          ⛶ 全螢幕
+        </button>
+        <button onclick="openConfirmDialog('award')" class="px-2.5 py-1.5 rounded-lg bg-[#28463b] hover:bg-[#1a2e27] text-[#f4d68c] text-xs md:text-sm font-black border border-[#b58b4b] transition cursor-pointer">
+          🏆 結算頒獎
+        </button>
+        <button onclick="openConfirmDialog('restart')" class="px-2.5 py-1.5 rounded-lg bg-[#221a14] hover:bg-[#3b281c] text-[#f2e6cf] text-xs md:text-sm font-bold border border-[#b58b4b]/60 transition cursor-pointer">
+          ↺ 重開
+        </button>
+      </div>
+    </header>
+
+    <!-- 浦口戰報實況跑馬燈 -->
+    <div class="bg-[#221a14] text-[#f4d68c] border-b-2 border-[#b58b4b] px-3 py-1 flex items-center gap-2 shrink-0 overflow-hidden">
+      <span class="px-2 py-0.5 rounded bg-[#8b261d] text-[#faf3e4] font-black text-xs shrink-0 border border-[#f4d68c]/60">📢 浦口戰報</span>
+      <div class="flex-1 overflow-hidden relative">
+        <div id="battle-ticker" class="ticker-track text-xs md:text-sm font-bold tracking-wide">
+          <span>🚂 津浦鐵道爭霸戰正式開打！十六站中暗藏八張緊急密電！答對 +100、五秒閃電秒殺 +50、答錯重罰 -200！點選下方組牌切換組別，按下中央黃銅轉盤抽站或直接點擊車站開戰！　　　</span>
+          <span>🚂 津浦鐵道爭霸戰正式開打！十六站中暗藏八張緊急密電！答對 +100、五秒閃電秒殺 +50、答錯重罰 -200！點選下方組牌切換組別，按下中央黃銅轉盤抽站或直接點擊車站開戰！　　　</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央主舞台：津浦鐵路 16 站立體大富翁地圖 -->
+    <main class="flex-1 min-h-0 p-2 md:p-3 flex items-center justify-center relative overflow-hidden">
+      <div id="railway-map" class="w-full h-full max-w-[1620px] grid grid-cols-5 grid-rows-5 gap-2 md:gap-2.5 relative">
+        <!-- SVG 鐵軌枕木背景裝飾（沿外圈 16 站連結） -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" preserveAspectRatio="none" viewBox="0 0 1000 600">
+          <!-- 外軌與內軌 -->
+          <rect x="95" y="55" width="810" height="490" rx="22" fill="none" stroke="#3b281c" stroke-width="14" opacity="0.22"/>
+          <rect x="95" y="55" width="810" height="490" rx="22" fill="none" stroke="#b58b4b" stroke-width="4" stroke-dasharray="14 10" opacity="0.55"/>
+        </svg>
+
+        <!-- 16 座車站節點將由 JS 精準定位渲染於外圈 (5x5 邊框共 16 格) -->
+        <!-- 中央控制核心 (col-start-2 col-span-3 row-start-2 row-span-3) -->
+        <div id="map-center-hub" class="col-start-2 col-span-3 row-start-2 row-span-3 z-10 bg-[#faf3e4]/95 vintage-frame corner-fret rounded-xl p-3 md:p-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
+          <!-- 頂部路線脈絡條 -->
+          <div class="w-full flex items-center justify-between gap-2 border-b border-dashed border-[#b58b4b] pb-1.5">
+            <span class="px-2.5 py-0.5 rounded bg-[#28463b] text-[#f4d68c] font-black text-xs md:text-sm">民國十四年・津浦線</span>
+            <div class="flex items-center gap-1.5 text-xs md:text-sm font-black text-[#594230]">
+              <span>徐州</span><span class="text-[#8b261d]">➔</span>
+              <span>南京</span><span class="text-[#8b261d]">➔</span>
+              <span class="text-[#8b261d] underline">浦口</span><span class="text-[#8b261d]">➔</span>
+              <span>北京</span>
+            </div>
+            <span class="seal-stamp px-1.5 py-0.5 text-[11px]">背影爭霸</span>
+          </div>
+
+          <!-- 中央蒸汽火車＋跑燈狀態＋黃銅大按鈕 -->
+          <div class="flex-1 flex flex-col items-center justify-center gap-2 w-full">
+            <div class="flex items-center justify-center gap-4">
+              <!-- 冒煙蒸汽火車頭 SVG -->
+              <svg viewBox="0 0 110 76" class="w-20 h-14 md:w-24 md:h-16 shrink-0">
+                <circle cx="28" cy="14" r="5" fill="#594230" opacity="0.45" class="steam-1"/>
+                <circle cx="38" cy="10" r="6.5" fill="#594230" opacity="0.35" class="steam-2"/>
+                <circle cx="50" cy="8" r="7.5" fill="#594230" opacity="0.25" class="steam-3"/>
+                <rect x="24" y="22" width="10" height="14" rx="2" fill="#b58b4b"/>
+                <rect x="14" y="34" width="52" height="24" rx="4" fill="#8b261d"/>
+                <rect x="58" y="22" width="32" height="36" rx="3" fill="#28463b"/>
+                <rect x="65" y="29" width="18" height="13" rx="2" fill="#faf3e4"/>
+                <rect x="14" y="45" width="76" height="4" fill="#b58b4b"/>
+                <circle cx="28" cy="61" r="8" fill="#b58b4b" stroke="#3b281c" stroke-width="2.5"/>
+                <circle cx="50" cy="61" r="8" fill="#b58b4b" stroke="#3b281c" stroke-width="2.5"/>
+                <circle cx="74" cy="61" r="8" fill="#b58b4b" stroke="#3b281c" stroke-width="2.5"/>
+                <rect x="6" y="70" width="98" height="3.5" rx="1.5" fill="#3b281c"/>
+              </svg>
+              <div class="text-left">
+                <div id="hub-status-label" class="text-xs md:text-sm font-black text-[#8b261d]">🚂 蒸汽火車待命中</div>
+                <div id="hub-team-banner" class="text-lg md:text-2xl font-black text-[#221a14]">
+                  輪到 <span id="hub-team-name" class="text-[#8b261d]">第 1 組</span> 出發！
+                </div>
+              </div>
+            </div>
+
+            <!-- 核心大型黃銅轉盤按鈕 -->
+            <button id="btn-roulette" onclick="spinRouletteStation()" class="brass-btn-pulse px-8 md:px-12 py-3 md:py-4 rounded-2xl bg-gradient-to-b from-[#d9ac61] via-[#b58b4b] to-[#8c6429] hover:from-[#e6be75] hover:to-[#9c702e] text-[#221a14] font-black text-xl md:text-3xl border-4 border-[#3b281c] active:translate-y-1 transition tracking-wider cursor-pointer">
+              🎲 鳴笛隨機進站！
+            </button>
+
+            <div class="text-xs md:text-sm font-bold text-[#594230]">
+              或直接點擊地圖任一車站開戰｜已核銷車站可隨時點回檢討與重置
+            </div>
+          </div>
+
+          <!-- 底部規則速覽條 -->
+          <div class="w-full flex items-center justify-center gap-3 pt-1.5 border-t border-dashed border-[#b58b4b] text-xs font-black text-[#28463b] flex-wrap">
+            <span>✅ 答對 +100</span>
+            <span>⚡ 5秒秒殺 +50</span>
+            <span>🔥 連勝 +50~150</span>
+            <span class="text-[#a6261c]">❌ 答錯 -200</span>
+            <span class="text-[#8b261d]">💣 暗藏 8 張密電</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 底部固定：八組核桃木競速計分盤 -->
+    <section class="bg-[#e8d5b5] px-2.5 py-2 border-t-4 border-[#3b281c] shrink-0">
+      <div id="scoreboard" class="grid grid-cols-4 lg:grid-cols-8 gap-2 max-w-[1640px] mx-auto"></div>
+    </section>
+  </div>
+
+  <!-- ==================== 3. 3D 緊急密電翻牌彈窗 ==================== -->
+  <div id="secret-modal" class="hidden fixed inset-0 z-[80] bg-[#221a14]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="secret-card-box" class="card-flip-3d max-w-2xl w-full rounded-2xl border-4 border-[#f4d68c] p-6 md:p-8 text-center shadow-2xl relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#f4d68c] text-[#221a14] font-black text-sm md:text-base mb-3 tracking-widest">
+        ⚡ 浦口緊急密電 ⚡
+      </div>
+      <div id="secret-icon" class="text-6xl md:text-7xl my-2">💣</div>
+      <h2 id="secret-title" class="text-3xl md:text-4xl font-black text-[#faf3e4] tracking-wide"></h2>
+      <p id="secret-desc" class="mt-3 text-lg md:text-xl font-bold text-[#f2e6cf] leading-relaxed"></p>
+
+      <!-- 若為強制甩鍋／靈魂交換，顯示點名盤 -->
+      <div id="secret-target-area" class="hidden mt-5 pt-4 border-t border-white/25">
+        <div id="secret-target-prompt" class="text-base md:text-lg font-black text-[#f4d68c] mb-3"></div>
+        <div id="secret-target-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <div id="secret-confirm-wrap" class="mt-6">
+        <button onclick="proceedFromSecretCard()" class="px-10 py-3.5 rounded-xl bg-[#f4d68c] hover:bg-[#e5c26e] text-[#221a14] font-black text-xl md:text-2xl shadow-[0_4px_0_#3b281c] transition cursor-pointer">
+          接受命運！立即開戰 ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 浦口大搶案：答對後點名搶劫彈窗 ==================== -->
+  <div id="rob-modal" class="hidden fixed inset-0 z-[90] bg-[#221a14]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate max-w-xl w-full bg-gradient-to-b from-[#6b4610] to-[#3b281c] border-4 border-[#f4d68c] rounded-2xl p-6 text-center text-[#faf3e4] shadow-2xl">
+      <div class="text-5xl mb-2">🔫</div>
+      <h3 class="text-3xl font-black text-[#f4d68c]">浦口大搶案發動！</h3>
+      <p class="mt-2 text-lg font-bold">答對成功！請點選一組搶走他 <strong>200 分</strong>（對方 -200、你們再 +200）：</p>
+      <div id="rob-target-buttons" class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 答題與回看檢討彈窗 ==================== -->
+  <div id="question-modal" class="hidden fixed inset-0 z-50 bg-[#221a14]/82 backdrop-blur-sm flex items-center justify-center p-3 md:p-5">
+    <div class="modal-animate bg-[#faf3e4] vintage-frame corner-fret rounded-xl w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
+      <!-- 頂部題目資訊列 -->
+      <div class="bg-gradient-to-r from-[#631811] via-[#8b261d] to-[#631811] text-[#faf3e4] px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#b58b4b]">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modal-station-badge" class="px-3 py-1 rounded bg-[#b58b4b] text-[#221a14] font-black text-base md:text-lg">壹・不相見</span>
+          <span id="modal-type-badge" class="px-3 py-1 rounded bg-[#28463b] text-[#faf3e4] font-black text-sm md:text-base border border-[#b58b4b]">細節單選</span>
+          <span id="modal-rule-badge" class="px-3 py-1 rounded bg-[#221a14] text-[#f4d68c] font-black text-sm md:text-base border border-[#b58b4b]">對+100 / 錯-200</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="modal-active-team" class="px-4 py-1.5 rounded-lg font-black text-base border-2 border-[#f4d68c] shadow">
+            第 1 組作答中
+          </div>
+          <!-- 20 秒極速倒數 -->
+          <div id="modal-timer-box" class="flex items-center gap-1.5 bg-[#221a14] px-3 py-1 rounded-lg border border-[#b58b4b]">
+            <span class="text-base">⏱️</span>
+            <span id="modal-timer-val" class="font-black text-2xl text-[#f4d68c] w-8 text-center">20</span>
+            <button id="btn-timer-pause" onclick="toggleTimerPause()" class="ml-1 px-2 py-0.5 rounded bg-[#3b281c] hover:bg-[#523828] text-xs font-bold text-[#faf3e4] cursor-pointer">暫停</button>
+            <button onclick="addTimerSeconds(10)" class="px-2 py-0.5 rounded bg-[#28463b] hover:bg-[#1a2e27] text-xs font-bold text-[#f4d68c] cursor-pointer">+10秒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 燃燒引信／火車進站倒數條 -->
+      <div id="fuse-bar-wrap" class="w-full h-2.5 bg-[#3b281c] overflow-hidden">
+        <div id="fuse-bar" class="h-full bg-gradient-to-r from-[#2d6a4f] via-[#f4d68c] to-[#a6261c] transition-all duration-1000 ease-linear" style="width: 100%"></div>
+      </div>
+
+      <!-- 秘密卡生效提示條 -->
+      <div id="modal-secret-strip" class="hidden px-5 py-2 bg-[#3b281c] text-[#f4d68c] font-black text-sm md:text-base border-b-2 border-[#b58b4b] flex items-center justify-between gap-2"></div>
+
+      <!-- ⚔️ 攔截搶答選組列 -->
+      <div id="intercept-banner" class="hidden bg-[#e8d5b5] border-b-2 border-[#a6261c] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="font-black text-[#8b261d] text-base md:text-lg">
+          ⚔️ 開放別組攔截搶答（答對 +100、答錯 -200）！請點選接手組別：
+        </div>
+        <div id="intercept-team-buttons" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- 主題目與互動區 -->
+      <div class="p-5 md:p-6 overflow-y-auto flex-1 space-y-4">
+        <div id="modal-question-text" class="text-2xl md:text-3xl font-black text-[#221a14] leading-snug"></div>
+        <div id="modal-interactive-area"></div>
+
+        <!-- 答題回饋與課文原句驗證卡 -->
+        <div id="modal-feedback-area" class="hidden rounded-xl p-4 md:p-5 border-2 space-y-3">
+          <div id="feedback-title" class="text-xl md:text-2xl font-black"></div>
+
+          <div id="feedback-quote-box" class="hidden bg-[#faf3e4] rounded-xl p-4 border-l-8 border-[#28463b] border border-[#b58b4b] shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-sm font-black text-[#28463b]">📖 〈背影〉課文原句驗證（請帶全班一起朗讀）</span>
+              <span id="feedback-paragraph-tag" class="px-2.5 py-0.5 rounded bg-[#e8d5b5] text-[#221a14] text-xs font-bold border border-[#b58b4b]"></span>
+            </div>
+            <div id="feedback-quote-text" class="text-xl md:text-2xl font-bold text-[#221a14] leading-relaxed"></div>
+          </div>
+
+          <!-- 答錯時的雙按鈕：攔截搶答 / 直接揭曉 -->
+          <div id="wrong-action-buttons" class="hidden flex flex-wrap gap-3 pt-1">
+            <button onclick="startInterceptMode()" class="flex-1 min-w-[240px] py-3 px-5 rounded-xl bg-gradient-to-b from-[#8b261d] to-[#631811] hover:from-[#a6261c] hover:to-[#7a1d15] text-[#faf3e4] font-black text-lg md:text-xl shadow-[0_4px_0_#3b281c] border border-[#f4d68c] transition cursor-pointer">
+              ⚔️ 開放別組攔截搶答（+100 / -200）
+            </button>
+            <button onclick="revealAnswerAndFinish()" class="flex-1 min-w-[200px] py-3 px-5 rounded-xl bg-[#28463b] hover:bg-[#1a2e27] text-[#faf3e4] font-black text-lg md:text-xl shadow-[0_4px_0_#1a2e27] border border-[#b58b4b] transition cursor-pointer">
+              📖 直接揭曉課文原句
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部控制列 -->
+      <div class="bg-[#e8d5b5] px-5 py-3 border-t-2 border-[#3b281c] flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-close-cancel" onclick="closeModalWithoutFinish()" class="px-5 py-2.5 rounded-lg bg-[#faf3e4] hover:bg-[#dfd0b4] border-2 border-[#b58b4b] text-[#594230] font-bold text-base transition cursor-pointer">
+          ← 返回鐵道地圖
+        </button>
+        <div class="flex items-center gap-3">
+          <button id="btn-reset-station" onclick="resetCurrentStation()" class="hidden px-6 py-2.5 rounded-xl bg-[#8b261d] hover:bg-[#a6261c] text-[#faf3e4] font-black text-base md:text-lg border border-[#f4d68c] shadow transition cursor-pointer">
+            🔄 重置本站（重新挑戰）
+          </button>
+          <button id="btn-next-round" onclick="finishAndCloseModal()" class="hidden px-8 py-2.5 rounded-xl bg-[#28463b] hover:bg-[#1a2e27] text-[#f4d68c] font-black text-lg md:text-xl shadow-[0_4px_0_#1a2e27] border border-[#b58b4b] transition cursor-pointer">
+            核銷完成！返回鐵道 ➔
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 留聲機音樂台彈窗 ==================== -->
+  <div id="music-panel-modal" class="hidden fixed inset-0 z-[95] bg-[#221a14]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate bg-[#faf3e4] vintage-frame rounded-xl max-w-2xl w-full overflow-hidden">
+      <div class="bg-gradient-to-r from-[#631811] via-[#8b261d] to-[#631811] text-[#faf3e4] px-6 py-3.5 flex items-center justify-between border-b-4 border-[#b58b4b]">
+        <h3 class="text-2xl font-black">🎵 浦口車站・留聲機音樂台</h3>
+        <button onclick="closeMusicPanel()" class="px-3.5 py-1 rounded-lg bg-[#221a14] hover:bg-[#3b281c] text-[#faf3e4] font-bold border border-[#b58b4b] cursor-pointer">✕ 關閉</button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="BGMManager.togglePlay()" class="py-3.5 px-4 rounded-xl bg-gradient-to-b from-[#8b261d] to-[#631811] text-[#faf3e4] font-black text-lg border border-[#f4d68c] flex items-center justify-center gap-2 cursor-pointer">
+            <span id="panel-eq" class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
+            <span id="panel-play-text">▶️ 播放音樂</span>
+          </button>
+          <button id="panel-duck-btn" onclick="BGMManager.toggleDuck()" class="py-3.5 px-4 rounded-xl bg-[#e8d5b5] border-2 border-[#b58b4b] text-[#221a14] font-black text-lg cursor-pointer">
+            🗣️ 講解降音（15%）
+          </button>
+        </div>
+
+        <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-base">🔊 背景音樂音量</span>
+            <span id="bgm-volume-label" class="px-2.5 py-0.5 rounded bg-[#28463b] text-[#f4d68c] font-black text-sm">70%</span>
+          </div>
+          <input id="bgm-volume-slider" type="range" min="0" max="100" value="70" oninput="BGMManager.setVolume(this.value)" class="w-full h-3 bg-[#dfd0b4] rounded-lg accent-[#8b261d] cursor-pointer">
+          <div class="flex items-center justify-between pt-2 border-t border-[#b58b4b]">
+            <span class="font-bold text-sm text-[#594230]">火車鳴笛、跑燈與答題音效</span>
+            <button id="panel-sfx-btn" onclick="toggleSoundFX()" class="px-4 py-1 rounded-lg bg-[#28463b] text-[#f4d68c] font-black text-sm cursor-pointer">🔊 音效：開</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <button id="track-btn-detective" onclick="BGMManager.selectSource('detective')" class="w-full p-3.5 rounded-xl border-2 text-left flex items-center justify-between bg-[#dfd0b4] border-[#8b261d] cursor-pointer">
+            <div>
+              <div class="font-black text-base">⚡ 浦口極速追擊（144 BPM）</div>
+              <div class="text-xs font-bold text-[#594230]">動感鼓點與緊湊貝斯，最後 8 秒自動加速！</div>
+            </div>
+            <span id="track-badge-detective" class="px-2.5 py-1 rounded bg-[#8b261d] text-[#faf3e4] font-black text-xs">使用中</span>
+          </button>
+
+          <button id="track-btn-express" onclick="BGMManager.selectSource('express')" class="w-full p-3.5 rounded-xl border-2 text-left flex items-center justify-between bg-[#e8d5b5] border-[#b58b4b] cursor-pointer">
+            <div>
+              <div class="font-black text-base">🔥 津浦終極對決（154 BPM）</div>
+              <div class="text-xs font-bold text-[#594230]">超熱血重拍搶答節奏，張力瞬間拉滿！</div>
+            </div>
+            <span id="track-badge-express" class="hidden px-2.5 py-1 rounded bg-[#8b261d] text-[#faf3e4] font-black text-xs">使用中</span>
+          </button>
+
+          <div id="track-card-mp3" class="p-3.5 rounded-xl border-2 bg-[#e8d5b5] border-[#b58b4b] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-black text-base">💿 本機 MP3 曲目庫（自動循環・隨時更換）</div>
+                <div id="mp3-filename-display" class="text-xs font-bold text-[#594230]">尚未匯入音檔</div>
+              </div>
+              <span id="track-badge-mp3" class="hidden px-2.5 py-1 rounded bg-[#2d6a4f] text-[#faf3e4] font-black text-xs">使用中</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="BGMManager.triggerImport()" class="px-5 py-2.5 rounded-xl bg-[#2d6a4f] hover:bg-[#23543e] text-[#faf3e4] font-black text-base border border-[#f4d68c]/60 cursor-pointer">
+                📂 匯入新 MP3（可隨時更換）
+              </button>
+              <button id="btn-switch-to-mp3" onclick="BGMManager.selectSource('mp3')" class="hidden px-4 py-2.5 rounded-xl bg-[#28463b] text-[#f4d68c] font-bold text-sm cursor-pointer">
+                ▶️ 切回本機 MP3
+              </button>
+            </div>
+            <div id="mp3-playlist-container" class="hidden pt-2 border-t border-[#b58b4b]/70 space-y-1.5">
+              <div class="text-xs font-black text-[#594230]">📜 本次課堂已匯入曲目（點擊切換或移除）：</div>
+              <div id="mp3-playlist-items" class="space-y-1 max-h-36 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. 確認彈窗 ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[100] bg-[#221a14]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate bg-[#faf3e4] vintage-frame rounded-xl max-w-md w-full p-6 text-center">
+      <div id="confirm-icon" class="text-5xl mb-2">🏆</div>
+      <h3 id="confirm-title" class="text-2xl font-black text-[#221a14]"></h3>
+      <p id="confirm-desc" class="text-sm md:text-base text-[#594230] font-bold mt-2"></p>
+      <div class="mt-6 flex gap-3">
+        <button onclick="closeConfirmDialog()" class="flex-1 py-2.5 rounded-lg bg-[#e8d5b5] text-[#221a14] font-bold text-lg border border-[#b58b4b] cursor-pointer">取消</button>
+        <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-lg bg-[#8b261d] text-[#faf3e4] font-black text-lg cursor-pointer">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. 民國金榜頒獎典禮 ==================== -->
+  <section id="award-screen" class="hidden fixed inset-0 z-[110] paper-texture flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-5xl w-full bg-[#faf3e4] vintage-frame corner-fret rounded-xl p-6 md:p-7 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded bg-[#28463b] text-[#f4d68c] font-black text-sm mb-2 border border-[#b58b4b]">
+        🏆 民國十四年・津浦鐵道大逃殺〈背影〉爭霸戰
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-[#221a14]">民國金榜・頒獎典禮</h2>
+
+      <!-- 狀元、榜眼、探花頒獎台 -->
+      <div id="podium-area" class="mt-5 grid grid-cols-3 gap-3 md:gap-6 items-end max-w-3xl mx-auto"></div>
+
+      <!-- 趣味個人戰績稱號 -->
+      <div id="fun-titles-area" class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+      <!-- 全八組完整積分榜 -->
+      <div class="mt-4 bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3.5">
+        <div id="full-ranking" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-left"></div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap justify-center gap-4">
+        <button onclick="backToBoardFromAward()" class="px-6 py-3 rounded-xl bg-[#28463b] hover:bg-[#1a2e27] text-[#faf3e4] font-black text-lg border border-[#b58b4b] cursor-pointer">
+          ← 返回鐵道地圖
+        </button>
+        <button onclick="resetFullGame()" class="px-8 py-3 rounded-xl bg-gradient-to-b from-[#8b261d] to-[#631811] text-[#f4d68c] font-black text-lg shadow-[0_4px_0_#3b281c] border border-[#f4d68c] cursor-pointer">
+          🚂 再戰一場
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 隱藏的本機 MP3 匯入器與播放器 -->
+  <input id="mp3-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden" onchange="BGMManager.handleFileImport(event)">
+  <audio id="custom-bgm-audio" loop></audio>
+
+  <script>
+    /* =========================================================================
+       1. 提示條、戰鬥跳字、全螢幕高光大字幕與畫面震動
+    ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function triggerScreenShake() {
+      const target = document.getElementById('main-game');
+      const modal = document.getElementById('question-modal');
+      [target, modal].forEach(el => {
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.remove('shake-now');
+        void el.offsetWidth;
+        el.classList.add('shake-now');
+        setTimeout(() => el.classList.remove('shake-now'), 480);
+      });
+    }
+
+    function spawnCombatFloat(text, color = '#f4d68c') {
+      const el = document.createElement('div');
+      el.className = 'combat-float text-5xl md:text-7xl';
+      el.style.color = color;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1400);
+    }
+
+    let calloutTimer = null;
+    function showBigCallout(title, sub, bgClass = 'bg-gradient-to-r from-[#8b261d] via-[#b58b4b] to-[#8b261d]') {
+      const layer = document.getElementById('callout-layer');
+      const box = document.getElementById('callout-box');
+      document.getElementById('callout-title').textContent = title;
+      document.getElementById('callout-sub').textContent = sub;
+      box.className = `big-callout px-10 py-5 rounded-2xl border-4 border-[#f4d68c] shadow-2xl text-center ${bgClass}`;
+      layer.classList.remove('hidden');
+      if (calloutTimer) clearTimeout(calloutTimer);
+      calloutTimer = setTimeout(() => layer.classList.add('hidden'), 1550);
+    }
+
+    function addBattleLog(msg) {
+      state.battleLogs.unshift(msg);
+      if (state.battleLogs.length > 6) state.battleLogs.pop();
+      const text = state.battleLogs.join('　★　') + '　★　';
+      const ticker = document.getElementById('battle-ticker');
+      if (ticker) ticker.innerHTML = `<span>${text}</span><span>${text}</span>`;
+    }
+
+    /* =========================================================================
+       2. Web Audio API 遊戲音效引擎
+    ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      playTone(freq, type, dur, vol = 0.16, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      },
+      click() { this.playTone(640, 'sine', 0.06, 0.12); },
+      rouletteTick(step) { this.playTone(460 + (step % 6) * 65, 'triangle', 0.05, 0.15); },
+      whistle() {
+        // 蒸汽火車雙音汽笛
+        this.playTone(587.3, 'triangle', 0.32, 0.18, 0);
+        this.playTone(740, 'triangle', 0.32, 0.15, 0);
+        this.playTone(587.3, 'triangle', 0.45, 0.18, 0.36);
+        this.playTone(740, 'triangle', 0.45, 0.15, 0.36);
+      },
+      alarm() {
+        this.playTone(280, 'sawtooth', 0.14, 0.22, 0);
+        this.playTone(210, 'sawtooth', 0.14, 0.22, 0.13);
+        this.playTone(150, 'sawtooth', 0.3, 0.24, 0.26);
+      },
+      correct() {
+        this.playTone(523.25, 'triangle', 0.12, 0.18, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.18, 0.08);
+        this.playTone(783.99, 'triangle', 0.14, 0.2, 0.16);
+        this.playTone(1046.5, 'sine', 0.35, 0.24, 0.24);
+      },
+      wrong() {
+        this.playTone(190, 'sawtooth', 0.18, 0.18, 0);
+        this.playTone(135, 'sawtooth', 0.32, 0.18, 0.16);
+      },
+      coin() {
+        this.playTone(987.8, 'sine', 0.08, 0.18, 0);
+        this.playTone(1318.5, 'sine', 0.22, 0.2, 0.08);
+      },
+      heartbeat() {
+        this.playTone(980, 'sine', 0.04, 0.12, 0);
+        this.playTone(140, 'sine', 0.08, 0.22, 0.05);
+      },
+      fanfare() {
+        const notes = [523.25, 523.25, 659.25, 783.99, 659.25, 1046.5];
+        const times = [0, 0.12, 0.24, 0.38, 0.54, 0.7];
+        notes.forEach((f, i) => this.playTone(f, 'triangle', 0.25, 0.2, times[i]));
+      }
+    };
+
+    /* =========================================================================
+       3. 刺激配樂系統 ＋ 隨時匯入與更換 MP3 曲目庫 ＋ 講解降音
+    ========================================================================= */
+    const BGMManager = {
+      source: 'detective',
+      isPlaying: false,
+      isDucked: false,
+      isUrgent: false,
+      volume: 0.7,
+      masterGain: null,
+      schedulerId: null,
+      step: 0,
+      nextNoteTime: 0,
+      mp3List: [],
+      activeMp3Id: null,
+
+      getAudioEl() { return document.getElementById('custom-bgm-audio'); },
+      getActiveMp3() {
+        if (!this.mp3List.length) return null;
+        return this.mp3List.find(i => i.id === this.activeMp3Id) || this.mp3List[this.mp3List.length - 1];
+      },
+      triggerImport() {
+        SoundFX.click();
+        const input = document.getElementById('mp3-file-input');
+        if (!input) return;
+        input.value = '';
+        input.click();
+      },
+      ensureContext() {
+        SoundFX.init();
+        if (SoundFX.ctx && !this.masterGain) {
+          this.masterGain = SoundFX.ctx.createGain();
+          this.masterGain.gain.value = this.getEffectiveGain() * 0.4;
+          this.masterGain.connect(SoundFX.ctx.destination);
+        }
+      },
+      getEffectiveGain() {
+        return Math.max(0, Math.min(1, this.volume * (this.isDucked ? 0.15 : 1.0)));
+      },
+      applyGainSmooth() {
+        const target = this.getEffectiveGain();
+        if (SoundFX.ctx && this.masterGain) {
+          try {
+            const now = SoundFX.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(target * 0.4, now, 0.08);
+          } catch (e) {}
+        }
+        const audioEl = this.getAudioEl();
+        if (audioEl) audioEl.volume = target;
+      },
+      start() {
+        this.ensureContext();
+        this.isPlaying = true;
+        this.applyGainSmooth();
+        const audioEl = this.getAudioEl();
+        const activeMp3 = this.getActiveMp3();
+        if (this.source === 'mp3' && activeMp3) {
+          this.stopSynth();
+          if (audioEl.src !== activeMp3.url) audioEl.src = activeMp3.url;
+          audioEl.loop = true;
+          audioEl.volume = this.getEffectiveGain();
+          audioEl.play().catch(() => {});
+        } else {
+          if (audioEl) audioEl.pause();
+          this.startSynth();
+        }
+        this.syncUI();
+      },
+      pause() {
+        this.isPlaying = false;
+        this.stopSynth();
+        const audioEl = this.getAudioEl();
+        if (audioEl) audioEl.pause();
+        this.syncUI();
+      },
+      togglePlay() { SoundFX.click(); this.isPlaying ? this.pause() : this.start(); },
+      toggleDuck() { SoundFX.click(); this.isDucked = !this.isDucked; this.applyGainSmooth(); this.syncUI(); },
+      setVolume(val) { this.volume = Number(val) / 100; this.applyGainSmooth(); this.syncUI(); },
+      setUrgent(flag) {
+        this.isUrgent = !!flag;
+        document.getElementById('urgent-overlay').classList.toggle('hidden', !this.isUrgent);
+      },
+      selectSource(src) {
+        SoundFX.click();
+        if (src === 'mp3' && !this.getActiveMp3()) { this.triggerImport(); return; }
+        this.source = src;
+        if (this.isPlaying) this.start();
+        else this.syncUI();
+      },
+      switchMp3ById(id) {
+        SoundFX.click();
+        const target = this.mp3List.find(i => i.id === id);
+        if (!target) return;
+        this.activeMp3Id = target.id;
+        this.source = 'mp3';
+        const audioEl = this.getAudioEl();
+        audioEl.pause();
+        audioEl.src = target.url;
+        audioEl.currentTime = 0;
+        this.start();
+        showToast(`📰 留聲機播報：已切換播放「${target.name}」`);
+      },
+      removeMp3ById(id) {
+        SoundFX.click();
+        const idx = this.mp3List.findIndex(i => i.id === id);
+        if (idx === -1) return;
+        const removed = this.mp3List[idx];
+        try { URL.revokeObjectURL(removed.url); } catch (e) {}
+        this.mp3List.splice(idx, 1);
+        if (this.activeMp3Id === id) {
+          if (this.mp3List.length > 0) {
+            const next = this.mp3List[this.mp3List.length - 1];
+            this.activeMp3Id = next.id;
+            const audioEl = this.getAudioEl();
+            audioEl.src = next.url;
+            audioEl.currentTime = 0;
+            if (this.source === 'mp3' && this.isPlaying) this.start();
+          } else {
+            this.activeMp3Id = null;
+            const audioEl = this.getAudioEl();
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            audioEl.load();
+            if (this.source === 'mp3') {
+              this.source = 'detective';
+              if (this.isPlaying) this.start();
+            }
+          }
+        }
+        this.syncUI();
+      },
+      handleFileImport(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        if (this.mp3List.length >= 8) {
+          const oldest = this.mp3List.shift();
+          if (oldest) try { URL.revokeObjectURL(oldest.url); } catch (e) {}
+        }
+        const objUrl = URL.createObjectURL(file);
+        const trackId = 'mp3_' + Date.now();
+        this.mp3List.push({ id: trackId, name: file.name, url: objUrl });
+        this.activeMp3Id = trackId;
+        this.source = 'mp3';
+        const audioEl = this.getAudioEl();
+        audioEl.pause();
+        audioEl.src = objUrl;
+        audioEl.currentTime = 0;
+        audioEl.loop = true;
+        this.start();
+        showToast(`📰 留聲機播報：循環播放「${file.name}」`);
+        event.target.value = '';
+      },
+      startSynth() {
+        this.stopSynth();
+        if (!SoundFX.ctx) return;
+        this.step = 0;
+        this.nextNoteTime = SoundFX.ctx.currentTime + 0.04;
+        this.schedulerId = setInterval(() => this.scheduleLoop(), 25);
+      },
+      stopSynth() {
+        if (this.schedulerId) { clearInterval(this.schedulerId); this.schedulerId = null; }
+      },
+      scheduleLoop() {
+        if (!this.isPlaying || this.source === 'mp3' || !SoundFX.ctx) return;
+        while (this.nextNoteTime < SoundFX.ctx.currentTime + 0.12) {
+          this.playSynthStep(this.step, this.nextNoteTime);
+          const baseBpm = this.source === 'express' ? 154 : 144;
+          const bpm = this.isUrgent ? Math.round(baseBpm * 1.16) : baseBpm;
+          this.nextNoteTime += (60 / bpm / 4);
+          this.step = (this.step + 1) % 32;
+        }
+      },
+      playSynthStep(step, time) {
+        const ctx = SoundFX.ctx, dest = this.masterGain;
+        if (!ctx || !dest) return;
+        const isExpress = this.source === 'express';
+        const kickSteps = isExpress ? [0, 3, 6, 8, 12, 14, 16, 19, 22, 24, 28, 30] : [0, 4, 8, 12, 16, 20, 24, 26, 28];
+        if (kickSteps.includes(step)) {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(150, time);
+          osc.frequency.exponentialRampToValueAtTime(36, time + 0.11);
+          g.gain.setValueAtTime(0.9, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+          osc.connect(g); g.connect(dest); osc.start(time); osc.stop(time + 0.14);
+        }
+        if (step % 8 === 4 || (isExpress && step === 31)) {
+          const len = Math.floor(ctx.sampleRate * 0.08);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          const n = ctx.createBufferSource(); n.buffer = buf;
+          const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.setValueAtTime(1200, time);
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.38, time); g.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
+          n.connect(f); f.connect(g); g.connect(dest); n.start(time);
+        }
+        const bass = isExpress
+          ? [146.8,146.8,0,146.8,174.6,0,164.8,146.8, 130.8,130.8,0,130.8,146.8,0,164.8,174.6, 116.5,116.5,0,116.5,130.8,0,146.8,130.8, 110,110,130.8,146.8,164.8,174.6,196,220]
+          : [110,0,110,130.8,146.8,0,130.8,110, 98,0,98,110,130.8,0,146.8,130.8, 87.3,0,87.3,98,110,0,130.8,110, 82.4,0,98,110,123.5,0,130.8,146.8];
+        if (bass[step] > 0) {
+          const osc = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(bass[step], time);
+          f.type = 'lowpass'; f.frequency.setValueAtTime(this.isUrgent ? 1500 : 880, time);
+          g.gain.setValueAtTime(0.28, time); g.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+          osc.connect(f); f.connect(g); g.connect(dest); osc.start(time); osc.stop(time + 0.14);
+        }
+        const arp = isExpress
+          ? [587.3,0,698.5,587.3,880,0,784,698.5, 523.3,0,659.3,523.3,784,0,698.5,659.3, 466.2,0,587.3,466.2,698.5,0,659.3,587.3, 440,523.3,587.3,698.5,784,880,987.8,1046.5]
+          : [440,523.3,659.3,523.3,587.3,659.3,784,659.3, 392,493.9,587.3,493.9,523.3,587.3,659.3,587.3, 349.2,440,523.3,440,493.9,523.3,659.3,523.3, 329.6,440,493.9,587.3,659.3,587.3,523.3,493.9];
+        if (arp[step] > 0) {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = isExpress ? 'square' : 'triangle';
+          osc.frequency.setValueAtTime(arp[step], time);
+          g.gain.setValueAtTime(isExpress ? 0.1 : 0.16, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+          osc.connect(g); g.connect(dest); osc.start(time); osc.stop(time + 0.11);
+        }
+      },
+      syncUI() {
+        const activeMp3 = this.getActiveMp3();
+        const trackName = this.source === 'detective' ? '⚡ 浦口極速追擊（144 BPM）'
+          : this.source === 'express' ? '🔥 津浦終極對決（154 BPM）'
+          : `💿 ${activeMp3 ? activeMp3.name : '本機音檔'}`;
+
+        const sLbl = document.getElementById('start-bgm-label');
+        if (sLbl) sLbl.textContent = `目前：${trackName}`;
+        const sBtn = document.getElementById('start-bgm-btn');
+        if (sBtn) sBtn.textContent = this.isPlaying ? '⏸️ 暫停試聽' : '▶️ 試聽配樂';
+
+        const qBtn = document.getElementById('btn-quick-mp3');
+        const sqBtn = document.getElementById('start-mp3-btn');
+        const mp3Label = activeMp3 ? `💿 換歌: ${activeMp3.name.replace(/\.[^/.]+$/, '')}` : '💿 匯入/換MP3';
+        if (qBtn) qBtn.textContent = mp3Label;
+        if (sqBtn) sqBtn.textContent = mp3Label;
+
+        const hEq = document.getElementById('header-eq');
+        const hLbl = document.getElementById('btn-bgm-label');
+        if (hEq && hLbl) {
+          hEq.classList.toggle('eq-playing', this.isPlaying);
+          hLbl.textContent = this.isPlaying ? '音樂：播放' : '音樂：暫停';
+        }
+        const hDuck = document.getElementById('btn-bgm-duck');
+        if (hDuck) {
+          hDuck.textContent = this.isDucked ? '🗣️ 降音中(15%)' : '🗣️ 講解降音';
+          hDuck.className = this.isDucked
+            ? 'px-2.5 py-1.5 rounded-lg bg-[#b58b4b] text-[#221a14] text-xs md:text-sm font-black border border-[#f4d68c] transition cursor-pointer'
+            : 'px-2.5 py-1.5 rounded-lg bg-[#3b281c] hover:bg-[#523828] text-[#faf3e4] text-xs md:text-sm font-bold border border-[#b58b4b] transition cursor-pointer';
+        }
+
+        const pEq = document.getElementById('panel-eq');
+        const pTxt = document.getElementById('panel-play-text');
+        if (pEq && pTxt) {
+          pEq.classList.toggle('eq-playing', this.isPlaying);
+          pTxt.textContent = this.isPlaying ? '⏸️ 暫停音樂' : '▶️ 播放音樂';
+        }
+        const pDuck = document.getElementById('panel-duck-btn');
+        if (pDuck) pDuck.textContent = this.isDucked ? '🔊 恢復正常音量' : '🗣️ 講解降音（15%）';
+
+        const volLbl = document.getElementById('bgm-volume-label');
+        const volSlider = document.getElementById('bgm-volume-slider');
+        if (volLbl) volLbl.textContent = `${Math.round(this.volume * 100)}%`;
+        if (volSlider) volSlider.value = Math.round(this.volume * 100);
+
+        ['detective', 'express'].forEach(k => {
+          const btn = document.getElementById(`track-btn-${k}`);
+          const badge = document.getElementById(`track-badge-${k}`);
+          const act = this.source === k;
+          if (btn) btn.className = act
+            ? 'w-full p-3.5 rounded-xl border-2 text-left flex items-center justify-between bg-[#dfd0b4] border-[#8b261d] cursor-pointer'
+            : 'w-full p-3.5 rounded-xl border-2 text-left flex items-center justify-between bg-[#e8d5b5] border-[#b58b4b] cursor-pointer';
+          if (badge) badge.classList.toggle('hidden', !act);
+        });
+
+        const mp3Act = this.source === 'mp3';
+        const mp3Badge = document.getElementById('track-badge-mp3');
+        const mp3Disp = document.getElementById('mp3-filename-display');
+        const mp3Switch = document.getElementById('btn-switch-to-mp3');
+        if (mp3Badge) mp3Badge.classList.toggle('hidden', !mp3Act);
+        if (mp3Disp) mp3Disp.textContent = activeMp3 ? `目前曲目：${activeMp3.name}` : '尚未匯入音檔';
+        if (mp3Switch) mp3Switch.classList.toggle('hidden', !activeMp3 || mp3Act);
+
+        const listWrap = document.getElementById('mp3-playlist-container');
+        const listItems = document.getElementById('mp3-playlist-items');
+        if (listWrap && listItems) {
+          if (this.mp3List.length > 0) {
+            listWrap.classList.remove('hidden');
+            listItems.innerHTML = this.mp3List.map((item, idx) => {
+              const isCurr = mp3Act && item.id === this.activeMp3Id;
+              const safe = item.name.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+              return `
+                <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border ${isCurr ? 'bg-[#28463b] text-[#faf3e4] border-[#f4d68c]' : 'bg-[#faf3e4] text-[#221a14] border-[#b58b4b]'}">
+                  <button onclick="BGMManager.switchMp3ById('${item.id}')" class="flex-1 text-left truncate font-bold text-xs md:text-sm cursor-pointer">
+                    ${idx + 1}. ${safe} ${isCurr ? '（播放中）' : ''}
+                  </button>
+                  <button onclick="BGMManager.removeMp3ById('${item.id}')" class="px-2 py-0.5 rounded text-xs font-black bg-[#8b261d] text-[#faf3e4] cursor-pointer">移除</button>
+                </div>
+              `;
+            }).join('');
+          } else {
+            listWrap.classList.add('hidden');
+          }
+        }
+      }
+    };
+
+    /* =========================================================================
+       4. 穩固防呆全螢幕切換
+    ========================================================================= */
+    function isAnyFullscreen() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || document.body.classList.contains('pseudo-fullscreen'));
+    }
+    function updateFullscreenBtn() {
+      const btn = document.getElementById('btn-fullscreen');
+      if (btn) btn.textContent = isAnyFullscreen() ? '🗗 退出全螢幕' : '⛶ 全螢幕';
+    }
+    async function toggleFullscreen() {
+      SoundFX.click();
+      const el = document.documentElement;
+      if (isAnyFullscreen()) {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.webkitFullscreenElement) await document.webkitExitFullscreen();
+          else if (document.msFullscreenElement) await document.msExitFullscreen();
+        } catch (e) {}
+        document.body.classList.remove('pseudo-fullscreen');
+        updateFullscreenBtn();
+        showToast('📰 已退出全螢幕模式');
+        return;
+      }
+      try {
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req) {
+          await req.call(el);
+          updateFullscreenBtn();
+          showToast('📰 已進入全螢幕模式');
+          return;
+        }
+      } catch (e) {}
+      document.body.classList.add('pseudo-fullscreen');
+      updateFullscreenBtn();
+      showToast('📰 已切換沉浸擬真全螢幕（再按一次退出）');
+    }
+    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (document.fullscreenElement || document.webkitFullscreenElement) document.body.classList.remove('pseudo-fullscreen');
+        updateFullscreenBtn();
+      });
+    });
+
+    /* =========================================================================
+       5. 16 站資料、8 張超壞秘密密電卡、八組設定
+    ========================================================================= */
+    // 5x5 外圈 16 格定位（順時針環繞津浦鐵道大富翁地圖）
+    const GRID_POSITIONS = [
+      { col: 1, row: 1 }, { col: 2, row: 1 }, { col: 3, row: 1 }, { col: 4, row: 1 }, { col: 5, row: 1 },
+      { col: 5, row: 2 }, { col: 5, row: 3 }, { col: 5, row: 4 },
+      { col: 5, row: 5 }, { col: 4, row: 5 }, { col: 3, row: 5 }, { col: 2, row: 5 }, { col: 1, row: 5 },
+      { col: 1, row: 4 }, { col: 1, row: 3 }, { col: 1, row: 2 }
+    ];
+
+    const TEAM_CONFIG = [
+      { id: 0, name: '第 1 組', color: '#8b261d' },
+      { id: 1, name: '第 2 組', color: '#28463b' },
+      { id: 2, name: '第 3 組', color: '#2d6a4f' },
+      { id: 3, name: '第 4 組', color: '#b57c24' },
+      { id: 4, name: '第 5 組', color: '#5e1914' },
+      { id: 5, name: '第 6 組', color: '#36594c' },
+      { id: 6, name: '第 7 組', color: '#8c4327' },
+      { id: 7, name: '第 8 組', color: '#4a2e1b' }
+    ];
+
+    const TYPE_META = {
+      mc:    { label: '🔍 細節單選', color: '#28463b' },
+      fill:  { label: '✍️ 原句填空', color: '#8b261d' },
+      tf:    { label: '⚖️ 是非快答', color: '#2d6a4f' },
+      order: { label: '🧩 列車排序', color: '#b57c24' }
+    };
+
+    // 8 張超壞秘密密電卡（16 站中隨機埋設 8 站）
+    const SECRET_CARDS = [
+      {
+        id: 'double_tragedy', kind: 'trap', icon: '💣',
+        title: '【雙倍慘案】惡魔陷阱！',
+        desc: '本站答對照常 +100，但只要答錯或超時，立刻加倍重罰 -400 分！',
+        winPts: 100, losePts: 400
+      },
+      {
+        id: 'orange_roll', kind: 'trap', icon: '🍊',
+        title: '【橘子滾落鐵軌】惡魔陷阱！',
+        desc: '進站手滑！立刻先扣本組 -200 分，接著仍須硬著頭皮答題拼回本！',
+        winPts: 100, losePts: 200, instantDeduct: 200
+      },
+      {
+        id: 'red_envelope', kind: 'trap', icon: '💸',
+        title: '【全場發紅包】惡魔陷阱！',
+        desc: '若本題答錯，除本組重罰 -200 分外，其餘 7 組全體免費各 +100 分！',
+        winPts: 100, losePts: 200, allOthersOnWrong: 100
+      },
+      {
+        id: 'death_10s', kind: 'trap', icon: '⏱️',
+        title: '【死神十秒特快車】惡魔陷阱！',
+        desc: '列車全速進站！本題倒數狠砍為 10 秒，超時視同答錯 -200 分！',
+        winPts: 100, losePts: 200, forceSeconds: 10
+      },
+      {
+        id: 'force_blame', kind: 'trap', icon: '🎭',
+        title: '【強制甩鍋大法】混亂陷阱！',
+        desc: '指定任意另一組被迫上台接手這題，答對或答錯全算被點名那組！',
+        winPts: 100, losePts: 200, needTarget: 'blame'
+      },
+      {
+        id: 'soul_swap', kind: 'trap', icon: '🔄',
+        title: '【靈魂大交換】核彈陷阱！',
+        desc: '答題前指定全班任意一組，立刻與本組「互換總分」，全場暴動！',
+        winPts: 100, losePts: 200, needTarget: 'swap'
+      },
+      {
+        id: 'pukou_rob', kind: 'chance', icon: '🔫',
+        title: '【浦口大搶案】狂暴機會！',
+        desc: '只要本題答對，除自身 +100 分外，還能立刻點名搶走任意一組 200 分！',
+        winPts: 100, losePts: 200, robOnWin: 200
+      },
+      {
+        id: 'double_bet', kind: 'chance', icon: '🎰',
+        title: '【雙倍豪賭令】狂暴機會！',
+        desc: '高風險高報酬！答對直接狂拿 +200 分，但答錯重罰 -400 分！',
+        winPts: 200, losePts: 400
+      }
+    ];
+
+    // 精選 16 題翰林版國一國文第五課〈背影〉題庫
+    const QUESTION_BANK = [
+      // 細節單選 6 題
+      {
+        id: 1, num: '壹', stationName: '不相見', type: 'mc', paragraph: '第一段',
+        question: '作者與父親已多久不相見？',
+        options: ['一年餘', '二年餘', '三年餘', '五年餘'],
+        answer: 1,
+        quote: '我與父親不相見已<span class="quote-highlight">二年餘</span>了，我最不能忘記的是他的背影。'
+      },
+      {
+        id: 2, num: '貳', stationName: '徐州浦口', type: 'mc', paragraph: '第二～四段',
+        question: '作者當時從哪裡出發去見父親，兩人又在哪個車站道別？',
+        options: ['上海→南京', '北京→徐州見面，浦口道別', '杭州→浦口', '蘇州→北京'],
+        answer: 1,
+        quote: '我從<span class="quote-highlight">北京</span>到<span class="quote-highlight">徐州</span>，打算跟著父親奔喪回家……第二日上午便須渡江到<span class="quote-highlight">浦口</span>，下午上車北去。'
+      },
+      {
+        id: 3, num: '參', stationName: '青袍馬褂', type: 'mc', paragraph: '第六段',
+        question: '父親去買橘子時的穿著是哪一項？',
+        options: ['灰布長袍與皮鞋', '黑布小帽、黑布大馬褂、深青布棉袍', '紫毛大衣與黑布帽', '青布長衫與棉鞋'],
+        answer: 1,
+        quote: '我看見他戴著<span class="quote-highlight">黑布小帽</span>，穿著<span class="quote-highlight">黑布大馬褂</span>，<span class="quote-highlight">深青布棉袍</span>，蹣跚地走到鐵道邊。'
+      },
+      {
+        id: 4, num: '肆', stationName: '紫毛大衣', type: 'mc', paragraph: '第五段',
+        question: '作者上車時，把父親幫自己做的哪件衣物鋪好坐位？',
+        options: ['黑布大馬褂', '深青布棉袍', '紫毛大衣', '厚絨毯'],
+        answer: 2,
+        quote: '他給我揀定了靠車門的一張椅子；我將他給我做的<span class="quote-highlight">紫毛大衣</span>鋪好坐位。'
+      },
+      {
+        id: 5, num: '伍', stationName: '家書催淚', type: 'mc', paragraph: '第七段',
+        question: '父親寫信給作者時，說自己哪裡疼痛利害、舉箸提筆諸多不便？',
+        options: ['腰背', '膝蓋', '膀子', '頭頸'],
+        answer: 2,
+        quote: '我身體平安，惟<span class="quote-highlight">膀子</span>疼痛利害，舉箸提筆，諸多不便，大約大去之期不遠矣。'
+      },
+      {
+        id: 6, num: '陸', stationName: '暗笑其迂', type: 'mc', paragraph: '第五段',
+        question: '父親臨走前囑託茶房照應作者，當時作者心裡暗笑父親什麼？',
+        options: ['吝嗇', '多疑', '迂', '糊塗'],
+        answer: 2,
+        quote: '我心裡暗笑他的<span class="quote-highlight">迂</span>；他們只認得錢，託他們直是白託！'
+      },
+
+      // 原句填空 4 題
+      {
+        id: 7, num: '柒', stationName: '禍不單行', type: 'fill', paragraph: '第二段',
+        question: '請點擊正確詞彙牌，還原〈背影〉課文原句：',
+        segments: ['那年冬天，祖母死了，父親的差使也交卸了，正是', '的日子。'],
+        answers: ['禍不單行'],
+        chips: ['禍不單行', '雪上加霜', '山窮水盡', '屋漏偏逢'],
+        quote: '那年冬天，祖母死了，父親的差使也交卸了，正是<span class="quote-highlight">禍不單行</span>的日子。'
+      },
+      {
+        id: 8, num: '捌', stationName: '滿院狼藉', type: 'fill', paragraph: '第二段',
+        question: '請依序點擊兩張正確詞彙牌，還原課文原句：',
+        segments: ['到徐州見著父親，看見滿院', '的東西，又想起祖母，不禁', '地流下眼淚。'],
+        answers: ['狼藉', '簌簌'],
+        chips: ['狼藉', '簌簌', '凌亂', '默默'],
+        quote: '到徐州見著父親，看見滿院<span class="quote-highlight">狼藉</span>的東西，又想起祖母，不禁<span class="quote-highlight">簌簌</span>地流下眼淚。'
+      },
+      {
+        id: 9, num: '玖', stationName: '攀月買橘', type: 'fill', paragraph: '第六段',
+        question: '【經典動作填空】請依序填入三個精準動詞，還原父親爬月台的背影：',
+        segments: ['他用兩手', '著上面，兩腳再向上', '；他肥胖的身子向左微', '，顯出努力的樣子。'],
+        answers: ['攀', '縮', '傾'],
+        chips: ['攀', '縮', '傾', '抓', '蹬'],
+        quote: '他用兩手<span class="quote-highlight">攀</span>著上面，兩腳再向上<span class="quote-highlight">縮</span>；他肥胖的身子向左微<span class="quote-highlight">傾</span>，顯出努力的樣子。'
+      },
+      {
+        id: 10, num: '拾', stationName: '父愛寬慰', type: 'fill', paragraph: '第三段',
+        question: '請點擊正確詞彙牌，還原父親安慰作者的原句：',
+        segments: ['父親說：「事已如此，不必難過，好在', '！」'],
+        answers: ['天無絕人之路'],
+        chips: ['天無絕人之路', '船到橋頭自然直', '柳暗花明又一村', '塞翁失馬焉知非福'],
+        quote: '父親說：「事已如此，不必難過，好在<span class="quote-highlight">天無絕人之路</span>！」'
+      },
+
+      // 是非快答 3 題
+      {
+        id: 11, num: '拾壹', stationName: '二十歲行', type: 'tf', paragraph: '第四段',
+        question: '是非判斷：作者渡江到浦口搭車北去那年其實已經二十歲，而且北京已來往過兩三次。',
+        answer: true,
+        quote: '【⭕ 正確】原文：「其實我那年已<span class="quote-highlight">二十歲</span>，北京已來往過兩三次，是沒有甚麼要緊的了。」'
+      },
+      {
+        id: 12, num: '拾貳', stationName: '鐵道回程', type: 'tf', paragraph: '第六段',
+        question: '是非判斷：父親買回橘子過鐵道時，是單手抱著橘子直接跨過月台，再把橘子放進作者的行李箱裡。',
+        answer: false,
+        quote: '【❌ 錯誤】原文：「他先將橘子<span class="quote-highlight">散放在地上</span>，自己慢慢爬下，再抱起橘子走……將橘子一股腦兒放在我的<span class="quote-highlight">皮大衣</span>上。」'
+      },
+      {
+        id: 13, num: '拾參', stationName: '四次落淚', type: 'tf', paragraph: '全文脈絡',
+        question: '是非判斷：作者在〈背影〉全文中，總共落淚兩次：一次在徐州見滿院狼藉，一次在月台看父親買橘子。',
+        answer: false,
+        quote: '【❌ 錯誤】全文共落淚<span class="quote-highlight">四次</span>：①徐州見滿院狼藉、②看父親攀爬月台買橘子、③父親背影混入人群不見、④結尾讀父親來信「大去之期不遠矣」晶瑩淚光中。'
+      },
+
+      // 情節列車排序 3 題
+      {
+        id: 14, num: '拾肆', stationName: '奔喪同行', type: 'order', paragraph: '第二～四段',
+        question: '【奔喪與同行排序】請依課文先後順序，依序點擊 1 ➔ 2 ➔ 3 ➔ 4：',
+        items: [
+          '祖母過世、父親交卸差使',
+          '變賣典質還虧空、借錢辦喪事',
+          '父子同行到南京勾留一日',
+          '上午渡江到浦口準備北去'
+        ],
+        quote: '正確脈絡：①祖母過世、父親交卸差使 → ②變賣典質還虧空、借錢辦喪事 → ③父子同行到南京勾留一日 → ④上午渡江到浦口準備北去。'
+      },
+      {
+        id: 15, num: '拾伍', stationName: '月台送別', type: 'order', paragraph: '第五～六段',
+        question: '【月台送別排序】請依課文先後順序，依序點擊 1 ➔ 2 ➔ 3 ➔ 4：',
+        items: [
+          '父親與腳夫講價、揀定靠車門椅子',
+          '父親囑託茶房、作者暗笑其迂',
+          '父親過鐵道攀月台買朱紅橘子',
+          '父親囑咐「到那邊來信」並混入人群'
+        ],
+        quote: '正確脈絡：①與腳夫講價、揀定靠車門椅子 → ②囑託茶房、作者暗笑其迂 → ③過鐵道攀月台買朱紅橘子 → ④囑咐「到那邊來信」並混入人群。'
+      },
+      {
+        id: 16, num: '拾陸', stationName: '晶瑩淚光', type: 'order', paragraph: '第六段',
+        question: '【過鐵道買橘回程排序】請依課文動作先後順序，依序點擊 1 ➔ 2 ➔ 3 ➔ 4：',
+        items: [
+          '把橘子散放在地上',
+          '自己慢慢爬下月台',
+          '抱起橘子走過來',
+          '將橘子一股腦兒放在皮大衣上、撲撲衣上泥土'
+        ],
+        quote: '原文動作：「①先將橘子<span class="quote-highlight">散放在地上</span> → ②自己<span class="quote-highlight">慢慢爬下</span> → ③再<span class="quote-highlight">抱起橘子走</span> → ④將橘子一股腦兒放在我的<span class="quote-highlight">皮大衣上</span>，於是撲撲衣上的泥土。」'
+      }
+    ];
+
+    /* =========================================================================
+       6. 遊戲核心狀態
+    ========================================================================= */
+    let state = {
+      startScore: 500,
+      activeTeam: 0,
+      teams: [],
+      secretMap: {},         // stationIdx -> SecretCard
+      completedMap: {},      // stationIdx -> { teamId: number|null, status: 'correct'|'revealed' }
+      battleLogs: [],
+      isSpinning: false,
+      // 當前答題狀態
+      currentIdx: null,
+      currentQ: null,
+      currentSecret: null,
+      isReviewMode: false,
+      isIntercept: false,
+      wrongTeamsThisQ: [],
+      wrongMcOpts: [],
+      questionFinished: false,
+      timerTotal: 20,
+      timerVal: 20,
+      timerPaused: false,
+      timerInterval: null,
+      fillSlots: [],
+      fillShuffledChips: [],
+      orderShuffledItems: [],
+      orderSelected: []
+    };
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function setStartScore(val) {
+      SoundFX.click();
+      state.startScore = val;
+      [0, 500].forEach(v => {
+        const btn = document.getElementById(`chip-opt-${v}`);
+        if (v === val) {
+          btn.className = 'py-2 px-2 rounded-lg font-black text-sm border-2 transition bg-[#28463b] text-[#f4d68c] border-[#28463b]';
+        } else {
+          btn.className = 'py-2 px-2 rounded-lg font-black text-sm border-2 transition bg-[#faf3e4] text-[#221a14] border-[#b58b4b]';
+        }
+      });
+    }
+
+    function initTeams() {
+      state.teams = TEAM_CONFIG.map(t => ({
+        ...t,
+        score: state.startScore,
+        combo: 0,
+        maxCombo: 0,
+        fastKills: 0,
+        trapsHit: 0,
+        correctCount: 0
+      }));
+    }
+
+    function assignSecretCards() {
+      state.secretMap = {};
+      const indices = shuffle([...Array(16).keys()]).slice(0, 8);
+      const cards = shuffle(SECRET_CARDS);
+      indices.forEach((idx, i) => { state.secretMap[idx] = cards[i]; });
+    }
+
+    function startGame() {
+      SoundFX.whistle();
+      initTeams();
+      assignSecretCards();
+      state.completedMap = {};
+      state.activeTeam = 0;
+      state.battleLogs = ['🚂 津浦鐵道爭霸戰正式開打！十六站暗藏八張緊急密電！'];
+
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('main-game').classList.remove('hidden');
+      updateFullscreenBtn();
+
+      BGMManager.start();
+      renderScoreboard();
+      renderRailwayMap();
+      addBattleLog('🚂 汽笛鳴響！第 1 組率先出發！');
+    }
+
+    function resetFullGame() {
+      SoundFX.click();
+      stopTimer();
+      document.getElementById('award-screen').classList.add('hidden');
+      document.getElementById('main-game').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      BGMManager.syncUI();
+    }
+
+    /* =========================================================================
+       7. 渲染八組核桃木競速計分盤與 16 站津浦鐵道地圖
+    ========================================================================= */
+    function renderScoreboard() {
+      const wrap = document.getElementById('scoreboard');
+      const maxScore = Math.max(...state.teams.map(t => t.score));
+      const minScore = Math.min(...state.teams.map(t => t.score));
+      const span = Math.max(100, maxScore - minScore);
+
+      wrap.innerHTML = state.teams.map((t, idx) => {
+        const isActive = idx === state.activeTeam;
+        const isLeader = t.score === maxScore && state.teams.some(x => x.score !== t.score);
+        const pct = Math.max(8, Math.min(100, Math.round(((t.score - minScore) / span) * 100)));
+
+        return `
+          <div onclick="selectTeam(${idx})" class="wood-plaque cursor-pointer rounded-lg p-1.5 transition flex flex-col justify-between ${isActive ? 'team-active !border-[#a6261c]' : 'hover:border-[#8b261d]'}">
+            <span class="brass-rivet top-1 left-1"></span>
+            <span class="brass-rivet top-1 right-1"></span>
+            <div class="flex items-center justify-between gap-1 px-1">
+              <span class="px-1.5 py-0.5 rounded text-[#faf3e4] font-black text-xs border border-[#b58b4b] truncate" style="background-color:${t.color}">
+                ${isLeader ? '👑' : ''}${t.name}
+              </span>
+              ${t.combo >= 2
+                ? `<span class="px-1.5 py-0.5 rounded bg-[#a6261c] text-[#f4d68c] text-[10px] font-black animate-pulse">🔥${t.combo}連勝</span>`
+                : (isActive ? '<span class="text-[11px] font-black text-[#a6261c]">●作答</span>' : '')
+              }
+            </div>
+            <div class="text-center font-black text-xl md:text-2xl text-[#221a14] leading-tight my-0.5">${t.score}</div>
+            <!-- 迷你鐵道進度條 -->
+            <div class="w-full h-1.5 bg-[#3b281c]/25 rounded-full overflow-hidden mb-1">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${t.color}"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              <button onclick="adjustTeamScore(event, ${idx}, -200)" class="py-0.5 rounded bg-[#f5dad6] hover:bg-[#eabcb5] text-[#a6261c] border border-[#a6261c]/40 font-black text-[11px] cursor-pointer">-200</button>
+              <button onclick="adjustTeamScore(event, ${idx}, 100)" class="py-0.5 rounded bg-[#d7e6dc] hover:bg-[#c1d9c9] text-[#28463b] border border-[#28463b]/40 font-black text-[11px] cursor-pointer">+100</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeName = state.teams[state.activeTeam].name;
+      document.getElementById('turn-indicator').textContent = `目前作答：${activeName}`;
+      const hubName = document.getElementById('hub-team-name');
+      if (hubName) hubName.textContent = activeName;
+    }
+
+    function selectTeam(idx) {
+      SoundFX.click();
+      state.activeTeam = idx;
+      renderScoreboard();
+    }
+
+    function adjustTeamScore(event, idx, delta) {
+      event.stopPropagation();
+      SoundFX.click();
+      state.teams[idx].score += delta;
+      renderScoreboard();
+    }
+
+    function renderRailwayMap() {
+      const map = document.getElementById('railway-map');
+      // 移除舊車站節點（保留 SVG 與中央 Hub）
+      map.querySelectorAll('.station-node').forEach(n => n.remove());
+
+      const doneCount = Object.keys(state.completedMap).length;
+      document.getElementById('progress-text').textContent = `${doneCount} / 16`;
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const pos = GRID_POSITIONS[idx];
+        const done = state.completedMap[idx];
+        const meta = TYPE_META[q.type];
+        const btn = document.createElement('button');
+        btn.id = `station-node-${idx}`;
+        btn.style.gridColumn = pos.col;
+        btn.style.gridRow = pos.row;
+        btn.onclick = () => onStationClick(idx);
+
+        if (done) {
+          const tInfo = done.teamId !== null ? state.teams[done.teamId] : null;
+          btn.className = 'station-node z-10 rounded-lg bg-[#dfd0b4] border-2 border-[#b58b4b] p-1.5 flex flex-col items-center justify-center text-center cursor-pointer opacity-90 hover:opacity-100';
+          btn.innerHTML = `
+            <div class="text-[11px] font-bold text-[#594230] leading-none">${q.num}・${q.stationName}</div>
+            <div class="seal-stamp px-2 py-0.5 text-xs md:text-sm my-1">已核銷</div>
+            <div class="flex items-center gap-1">
+              ${tInfo ? `<span class="px-1.5 py-0.5 rounded text-[#faf3e4] text-[10px] font-black" style="background-color:${tInfo.color}">${tInfo.name}</span>` : ''}
+              <span class="text-[10px] font-bold text-[#28463b]">🔍點回檢討</span>
+            </div>
+          `;
+        } else {
+          btn.className = 'station-node z-10 rounded-lg bg-gradient-to-b from-[#faf3e4] to-[#e8d5b5] border-2 border-[#3b281c] p-1.5 flex flex-col items-center justify-between text-center cursor-pointer';
+          btn.innerHTML = `
+            <div class="w-full flex items-center justify-between border-b border-dashed border-[#b58b4b] pb-0.5">
+              <span class="font-black text-sm md:text-base text-[#8b261d]">${q.num}</span>
+              <span class="px-1.5 py-0.5 rounded text-[#faf3e4] text-[10px] font-black" style="background-color:${meta.color}">${meta.label.split(' ')[1]}</span>
+            </div>
+            <div class="font-black text-base md:text-lg text-[#221a14] leading-tight my-0.5">${q.stationName}</div>
+            <div class="text-[10px] md:text-xs font-bold text-[#594230]">${q.paragraph}</div>
+          `;
+        }
+        map.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       8. 鳴笛隨機進站！（街機跑馬燈抽站）
+    ========================================================================= */
+    function spinRouletteStation() {
+      if (state.isSpinning) return;
+      const available = QUESTION_BANK.map((_, i) => i).filter(i => !state.completedMap[i]);
+      if (available.length === 0) {
+        showToast('📰 十六站已全數攻克！請點擊「🏆 結算頒獎」或點回已核銷車站複習！');
+        return;
+      }
+
+      state.isSpinning = true;
+      SoundFX.whistle();
+      const hubStatus = document.getElementById('hub-status-label');
+      if (hubStatus) hubStatus.textContent = '🚂 全速行駛中！隨機鎖定車站...';
+
+      const targetIdx = available[Math.floor(Math.random() * available.length)];
+      let step = 0;
+      const totalSteps = 18 + Math.floor(Math.random() * 8);
+      let prevHighlight = null;
+
+      function tick() {
+        if (prevHighlight !== null) {
+          const oldEl = document.getElementById(`station-node-${prevHighlight}`);
+          if (oldEl) oldEl.classList.remove('station-roulette-active');
+        }
+        const currIdx = step >= totalSteps ? targetIdx : available[step % available.length];
+        const currEl = document.getElementById(`station-node-${currIdx}`);
+        if (currEl) currEl.classList.add('station-roulette-active');
+        prevHighlight = currIdx;
+        SoundFX.rouletteTick(step);
+
+        if (step >= totalSteps) {
+          setTimeout(() => {
+            if (currEl) currEl.classList.remove('station-roulette-active');
+            state.isSpinning = false;
+            if (hubStatus) hubStatus.textContent = `🚂 抵達【${QUESTION_BANK[targetIdx].num}・${QUESTION_BANK[targetIdx].stationName}】站！`;
+            onStationClick(targetIdx);
+          }, 420);
+          return;
+        }
+        step++;
+        const delay = 55 + Math.pow(step / totalSteps, 2.2) * 210;
+        setTimeout(tick, delay);
+      }
+      tick();
+    }
+
+    /* =========================================================================
+       9. 進站開戰 / 已核銷回看檢討 / 秘密密電 3D 翻牌
+    ========================================================================= */
+    function onStationClick(idx) {
+      if (state.isSpinning) return;
+      state.currentIdx = idx;
+      state.currentQ = QUESTION_BANK[idx];
+      state.wrongTeamsThisQ = [];
+      state.wrongMcOpts = [];
+      state.isIntercept = false;
+
+      // 若已核銷，進入「📖 回看檢討模式」
+      if (state.completedMap[idx]) {
+        SoundFX.click();
+        state.isReviewMode = true;
+        state.currentSecret = null;
+        openQuestionModal(true);
+        return;
+      }
+
+      state.isReviewMode = false;
+      const secret = state.secretMap[idx] || null;
+      state.currentSecret = secret;
+
+      if (secret) {
+        triggerSecretCardModal(secret);
+      } else {
+        SoundFX.click();
+        openQuestionModal(false);
+      }
+    }
+
+    function triggerSecretCardModal(card) {
+      SoundFX.alarm();
+      if (card.kind === 'trap') {
+        state.teams[state.activeTeam].trapsHit++;
+        triggerScreenShake();
+      }
+
+      const box = document.getElementById('secret-card-box');
+      box.className = `card-flip-3d max-w-2xl w-full rounded-2xl border-4 border-[#f4d68c] p-6 md:p-8 text-center shadow-2xl relative overflow-hidden ${
+        card.kind === 'trap'
+          ? 'bg-gradient-to-b from-[#5e1914] via-[#3a0f0c] to-[#221a14]'
+          : 'bg-gradient-to-b from-[#8c6429] via-[#5c3e12] to-[#28463b]'
+      }`;
+
+      document.getElementById('secret-icon').textContent = card.icon;
+      document.getElementById('secret-title').textContent = card.title;
+      document.getElementById('secret-desc').textContent = card.desc;
+
+      // 立即扣分型（橘子滾落鐵軌）
+      if (card.instantDeduct) {
+        state.teams[state.activeTeam].score -= card.instantDeduct;
+        renderScoreboard();
+        spawnCombatFloat(`-${card.instantDeduct}！`, '#ff6b6b');
+        addBattleLog(`🍊 ${state.teams[state.activeTeam].name} 踩中【橘子滾落鐵軌】，手滑先扣 ${card.instantDeduct} 分！`);
+      }
+
+      const targetArea = document.getElementById('secret-target-area');
+      const confirmWrap = document.getElementById('secret-confirm-wrap');
+
+      if (card.needTarget) {
+        targetArea.classList.remove('hidden');
+        confirmWrap.classList.add('hidden');
+        document.getElementById('secret-target-prompt').textContent =
+          card.needTarget === 'blame'
+            ? '👇 請點名一組被迫上台接手這題：'
+            : '👇 請點名一組立刻與你們「互換總分」：';
+
+        const btns = document.getElementById('secret-target-buttons');
+        btns.innerHTML = state.teams.filter(t => t.id !== state.activeTeam).map(t => `
+          <button onclick="resolveSecretTarget(${t.id})" class="py-2.5 px-3 rounded-xl font-black text-base text-[#faf3e4] border-2 border-[#f4d68c] hover:scale-105 transition cursor-pointer shadow" style="background-color:${t.color}">
+            ${t.name}（${t.score}分）
+          </button>
+        `).join('');
+      } else {
+        targetArea.classList.add('hidden');
+        confirmWrap.classList.remove('hidden');
+      }
+
+      document.getElementById('secret-modal').classList.remove('hidden');
+    }
+
+    function resolveSecretTarget(targetId) {
+      const card = state.currentSecret;
+      const activeT = state.teams[state.activeTeam];
+      const targetT = state.teams[targetId];
+
+      if (card.needTarget === 'blame') {
+        SoundFX.alarm();
+        state.activeTeam = targetId;
+        renderScoreboard();
+        showBigCallout('🎭 強制甩鍋成功！', `${activeT.name} 把炸彈甩給了 ${targetT.name}！`, 'bg-gradient-to-r from-[#5e1914] to-[#8b261d]');
+        addBattleLog(`🎭 ${activeT.name} 發動【強制甩鍋】，${targetT.name} 被迫上台接手！`);
+      } else if (card.needTarget === 'swap') {
+        SoundFX.alarm();
+        const tmp = activeT.score;
+        activeT.score = targetT.score;
+        targetT.score = tmp;
+        renderScoreboard();
+        showBigCallout('🔄 靈魂大交換！', `${activeT.name} 與 ${targetT.name} 總分瞬間互換！`, 'bg-gradient-to-r from-[#28463b] via-[#8b261d] to-[#28463b]');
+        addBattleLog(`🔄 核彈爆發！${activeT.name} 與 ${targetT.name} 總分互換！`);
+      }
+
+      document.getElementById('secret-modal').classList.add('hidden');
+      openQuestionModal(false);
+    }
+
+    function proceedFromSecretCard() {
+      SoundFX.click();
+      document.getElementById('secret-modal').classList.add('hidden');
+      openQuestionModal(false);
+    }
+
+    /* =========================================================================
+       10. 答題彈窗與回看檢討模式
+    ========================================================================= */
+    function openQuestionModal(isReview) {
+      const q = state.currentQ;
+      const meta = TYPE_META[q.type];
+      const card = state.currentSecret;
+
+      state.questionFinished = isReview;
+
+      document.getElementById('modal-station-badge').textContent = `${q.num}・${q.stationName}`;
+      const typeBadge = document.getElementById('modal-type-badge');
+      typeBadge.textContent = isReview ? '📖 回看檢討模式' : meta.label;
+      typeBadge.style.backgroundColor = isReview ? '#28463b' : meta.color;
+
+      const winPts = card ? card.winPts : 100;
+      const losePts = card ? card.losePts : 200;
+      document.getElementById('modal-rule-badge').textContent = isReview ? '已核銷車站' : `對+${winPts} / 錯-${losePts}`;
+
+      updateModalTeamBadge();
+      document.getElementById('modal-question-text').textContent = q.question;
+      document.getElementById('intercept-banner').classList.add('hidden');
+
+      const strip = document.getElementById('modal-secret-strip');
+      if (card && !isReview) {
+        strip.textContent = `${card.icon} 密電生效中：${card.title} — ${card.desc}`;
+        strip.classList.remove('hidden');
+      } else {
+        strip.classList.add('hidden');
+      }
+
+      renderInteractiveArea(isReview);
+
+      const timerBox = document.getElementById('modal-timer-box');
+      const fuseWrap = document.getElementById('fuse-bar-wrap');
+
+      if (isReview) {
+        timerBox.classList.add('hidden');
+        fuseWrap.classList.add('hidden');
+        stopTimer();
+
+        const fb = document.getElementById('modal-feedback-area');
+        fb.className = 'rounded-xl p-4 md:p-5 border-2 border-[#28463b] bg-[#d7e6dc] space-y-3';
+        fb.classList.remove('hidden');
+        document.getElementById('feedback-title').innerHTML = `<span class="text-[#28463b]">✔ 正確解答：${getReadableAnswer(q)}</span>`;
+        document.getElementById('feedback-paragraph-tag').textContent = q.paragraph;
+        document.getElementById('feedback-quote-text').innerHTML = q.quote;
+        document.getElementById('feedback-quote-box').classList.remove('hidden');
+        document.getElementById('wrong-action-buttons').classList.add('hidden');
+
+        document.getElementById('btn-reset-station').classList.remove('hidden');
+        document.getElementById('btn-next-round').classList.add('hidden');
+        document.getElementById('btn-close-cancel').classList.remove('hidden');
+      } else {
+        timerBox.classList.remove('hidden');
+        fuseWrap.classList.remove('hidden');
+        document.getElementById('modal-feedback-area').classList.add('hidden');
+        document.getElementById('btn-reset-station').classList.add('hidden');
+        document.getElementById('btn-next-round').classList.add('hidden');
+        document.getElementById('btn-close-cancel').classList.remove('hidden');
+
+        state.timerTotal = (card && card.forceSeconds) ? card.forceSeconds : 20;
+        state.timerVal = state.timerTotal;
+        state.timerPaused = false;
+        updateTimerUI();
+        startTimer();
+      }
+
+      document.getElementById('question-modal').classList.remove('hidden');
+    }
+
+    function getReadableAnswer(q) {
+      if (q.type === 'mc') return q.options[q.answer];
+      if (q.type === 'tf') return q.answer ? '⭕ 正確' : '❌ 錯誤';
+      if (q.type === 'fill') return q.answers.join('、');
+      if (q.type === 'order') return q.items.map((x, i) => `①②③④`[i] + x).join(' ➔ ');
+      return '';
+    }
+
+    function updateModalTeamBadge() {
+      const t = state.teams[state.activeTeam];
+      const badge = document.getElementById('modal-active-team');
+      badge.textContent = state.isReviewMode ? '📖 課堂檢討中' : `${t.name}（${t.score}分）${state.isIntercept ? ' ⚔️攔截中' : ''}`;
+      badge.style.backgroundColor = state.isReviewMode ? '#28463b' : t.color;
+    }
+
+    function updateTimerUI() {
+      const valEl = document.getElementById('modal-timer-val');
+      const fuse = document.getElementById('fuse-bar');
+      valEl.textContent = state.timerVal;
+      const pct = Math.max(0, Math.round((state.timerVal / state.timerTotal) * 100));
+      fuse.style.width = `${pct}%`;
+
+      if (state.timerVal <= 8 && state.timerVal > 0) {
+        valEl.classList.add('text-red-400');
+        BGMManager.setUrgent(true);
+      } else {
+        valEl.classList.remove('text-red-400');
+        BGMManager.setUrgent(false);
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.questionFinished) return;
+        state.timerVal--;
+        updateTimerUI();
+        if (state.timerVal <= 8 && state.timerVal > 0) SoundFX.heartbeat();
+        if (state.timerVal <= 0) {
+          stopTimer();
+          handleWrongAnswer('⏰ 時間到！火車已經開走了！');
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      BGMManager.setUrgent(false);
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+    }
+
+    function toggleTimerPause() {
+      SoundFX.click();
+      state.timerPaused = !state.timerPaused;
+      document.getElementById('btn-timer-pause').textContent = state.timerPaused ? '繼續' : '暫停';
+    }
+
+    function addTimerSeconds(sec) {
+      SoundFX.click();
+      state.timerVal += sec;
+      if (state.timerVal > state.timerTotal) state.timerTotal = state.timerVal;
+      updateTimerUI();
+    }
+
+    /* =========================================================================
+       11. 四大互動題型渲染與核對
+    ========================================================================= */
+    function renderInteractiveArea(isReview) {
+      const area = document.getElementById('modal-interactive-area');
+      const q = state.currentQ;
+      area.innerHTML = '';
+
+      if (q.type === 'mc') {
+        const labels = ['A', 'B', 'C', 'D'];
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+        q.options.forEach((opt, idx) => {
+          const isWrongUsed = state.wrongMcOpts.includes(idx);
+          const isAns = idx === q.answer;
+          const btn = document.createElement('button');
+          btn.id = `mc-opt-${idx}`;
+          btn.disabled = isReview || isWrongUsed;
+
+          if (isReview && isAns) {
+            btn.className = 'p-4 rounded-xl bg-[#2d6a4f] text-[#faf3e4] border-2 border-[#193d2d] text-left text-xl font-black flex items-center gap-3 shadow';
+          } else if (isWrongUsed) {
+            btn.className = 'p-4 rounded-xl bg-[#e8d5b5]/60 text-[#8a7560] border-2 border-[#b58b4b]/40 text-left text-xl font-bold line-through flex items-center gap-3 cursor-not-allowed';
+          } else {
+            btn.className = 'p-4 rounded-xl bg-[#e8d5b5] hover:bg-[#dfd0b4] border-2 border-[#b58b4b] text-left text-xl md:text-2xl font-black text-[#221a14] transition active:scale-[0.98] flex items-center gap-3 cursor-pointer';
+          }
+          btn.innerHTML = `<span class="w-9 h-9 rounded bg-[#28463b] text-[#f4d68c] border border-[#b58b4b] flex items-center justify-center shrink-0 text-lg">${labels[idx]}</span><span>${opt}</span>`;
+          if (!isReview && !isWrongUsed) btn.onclick = () => checkMC(idx);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+      else if (q.type === 'tf') {
+        area.innerHTML = `
+          <div class="grid grid-cols-2 gap-5 max-w-2xl mx-auto py-2">
+            <button ${isReview ? 'disabled' : 'onclick="checkTF(true)"'} class="py-7 px-4 rounded-xl border-4 font-black text-2xl md:text-3xl shadow-md transition flex flex-col items-center gap-2 ${
+              isReview && q.answer === true ? 'bg-[#2d6a4f] text-[#faf3e4] border-[#193d2d]' : 'bg-[#d7e6dc] hover:bg-[#c1d9c9] border-[#2d6a4f] text-[#221a14] cursor-pointer'
+            }">
+              <span class="text-5xl">⭕</span><span>正確</span>
+            </button>
+            <button ${isReview ? 'disabled' : 'onclick="checkTF(false)"'} class="py-7 px-4 rounded-xl border-4 font-black text-2xl md:text-3xl shadow-md transition flex flex-col items-center gap-2 ${
+              isReview && q.answer === false ? 'bg-[#2d6a4f] text-[#faf3e4] border-[#193d2d]' : 'bg-[#f5dad6] hover:bg-[#eabcb5] border-[#a6261c] text-[#221a14] cursor-pointer'
+            }">
+              <span class="text-5xl">❌</span><span>錯誤</span>
+            </button>
+          </div>
+        `;
+      }
+      else if (q.type === 'fill') {
+        state.fillSlots = isReview ? [...q.answers] : q.answers.map(() => null);
+        state.fillShuffledChips = shuffle(q.chips);
+        renderFillUI(isReview);
+      }
+      else if (q.type === 'order') {
+        if (isReview) {
+          area.innerHTML = `<div class="space-y-2">${q.items.map((txt, i) => `
+            <div class="p-3.5 rounded-xl bg-[#d7e6dc] border-2 border-[#2d6a4f] flex items-center gap-3 font-black text-lg md:text-xl text-[#221a14]">
+              <span class="w-9 h-9 rounded bg-[#2d6a4f] text-[#faf3e4] flex items-center justify-center shrink-0">${i + 1}</span>
+              <span>${txt}</span>
+            </div>
+          `).join('')}</div>`;
+        } else {
+          state.orderShuffledItems = shuffle(q.items.map((text, origIdx) => ({ text, origIdx })));
+          state.orderSelected = [];
+          renderOrderUI();
+        }
+      }
+    }
+
+    function checkMC(idx) {
+      if (state.questionFinished) return;
+      const q = state.currentQ;
+      const btn = document.getElementById(`mc-opt-${idx}`);
+      if (idx === q.answer) {
+        btn.className = 'p-4 rounded-xl bg-[#2d6a4f] text-[#faf3e4] border-2 border-[#193d2d] text-left text-xl md:text-2xl font-black flex items-center gap-3 shadow';
+        handleCorrectAnswer();
+      } else {
+        state.wrongMcOpts.push(idx);
+        btn.className = 'p-4 rounded-xl bg-[#f5dad6] text-[#8b261d] border-2 border-[#a6261c] text-left text-xl md:text-2xl font-black line-through flex items-center gap-3';
+        handleWrongAnswer('❌ 答錯囉！');
+      }
+    }
+
+    function checkTF(val) {
+      if (state.questionFinished) return;
+      if (val === state.currentQ.answer) handleCorrectAnswer();
+      else handleWrongAnswer('❌ 判斷錯誤！這題藏有課文陷阱！');
+    }
+
+    function renderFillUI(isReview) {
+      const area = document.getElementById('modal-interactive-area');
+      const q = state.currentQ;
+      let html = '';
+      for (let i = 0; i < q.segments.length; i++) {
+        html += `<span>${q.segments[i]}</span>`;
+        if (i < q.answers.length) {
+          const val = state.fillSlots[i];
+          html += `<span ${isReview ? '' : `onclick="clearFillSlot(${i})"`} class="fill-slot ${val ? 'filled' : ''}">${val || `(${i + 1})`}</span>`;
+        }
+      }
+      if (isReview) {
+        area.innerHTML = `<div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-5 text-2xl font-bold leading-[2.2]">${html}</div>`;
+        return;
+      }
+      const used = new Set(state.fillSlots.filter(Boolean));
+      const chipsHTML = state.fillShuffledChips.map(w => `
+        <button onclick="pickFillChip('${w}')" ${used.has(w) ? 'disabled' : ''} class="px-5 py-3 rounded-xl text-xl font-black border-2 transition ${
+          used.has(w) ? 'bg-[#dfd0b4] text-[#8a7560] border-[#b58b4b]/40 cursor-not-allowed' : 'bg-[#faf3e4] hover:bg-[#e8d5b5] text-[#221a14] border-[#b58b4b] shadow-[0_3px_0_#3b281c] cursor-pointer'
+        }">${w}</button>
+      `).join('');
+      const ready = state.fillSlots.every(Boolean);
+      area.innerHTML = `
+        <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-5 text-2xl md:text-3xl font-bold leading-[2.2]">${html}</div>
+        <div class="mt-4 flex flex-wrap gap-3 justify-center">${chipsHTML}</div>
+        <div class="mt-4 text-center">
+          <button onclick="checkFillAnswer()" ${!ready ? 'disabled' : ''} class="px-10 py-3 rounded-xl font-black text-xl transition ${
+            ready ? 'bg-gradient-to-b from-[#8b261d] to-[#631811] text-[#f4d68c] border border-[#f4d68c] shadow-[0_4px_0_#3b281c] cursor-pointer' : 'bg-[#dfd0b4] text-[#8a7560] cursor-not-allowed'
+          }">✓ 送出核對</button>
+        </div>
+      `;
+    }
+    function pickFillChip(w) {
+      if (state.questionFinished) return;
+      SoundFX.click();
+      const idx = state.fillSlots.findIndex(v => v === null);
+      if (idx !== -1) { state.fillSlots[idx] = w; renderFillUI(false); }
+    }
+    function clearFillSlot(idx) {
+      if (state.questionFinished || !state.fillSlots[idx]) return;
+      SoundFX.click();
+      state.fillSlots[idx] = null;
+      renderFillUI(false);
+    }
+    function checkFillAnswer() {
+      if (state.questionFinished) return;
+      const ok = state.currentQ.answers.every((a, i) => state.fillSlots[i] === a);
+      ok ? handleCorrectAnswer() : handleWrongAnswer('❌ 填入的字詞不對喔！');
+    }
+
+    function renderOrderUI() {
+      const area = document.getElementById('modal-interactive-area');
+      const cards = state.orderShuffledItems.map((item, idx) => {
+        const pos = state.orderSelected.indexOf(idx);
+        const sel = pos !== -1;
+        return `
+          <button onclick="toggleOrderCard(${idx})" class="w-full p-3.5 rounded-xl border-2 text-left flex items-center gap-3.5 transition cursor-pointer ${
+            sel ? 'bg-[#dfd0b4] border-[#8b261d] shadow' : 'bg-[#e8d5b5] hover:bg-[#dfd0b4] border-[#b58b4b]'
+          }">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center font-black text-xl shrink-0 border border-[#b58b4b] ${sel ? 'bg-[#8b261d] text-[#f4d68c]' : 'bg-[#faf3e4] text-[#594230]'}">${sel ? pos + 1 : '?'}</div>
+            <div class="text-lg md:text-xl font-black text-[#221a14]">${item.text}</div>
+          </button>
+        `;
+      }).join('');
+      const ready = state.orderSelected.length === 4;
+      area.innerHTML = `
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm font-bold text-[#594230]">👇 依課文先後依序點擊 1 ➔ 2 ➔ 3 ➔ 4：</span>
+          <button onclick="clearOrderSelection()" class="px-3.5 py-1 rounded-lg bg-[#e8d5b5] border border-[#b58b4b] font-bold text-sm cursor-pointer">↺ 清除重排</button>
+        </div>
+        <div class="space-y-2">${cards}</div>
+        <div class="mt-4 text-center">
+          <button onclick="checkOrderAnswer()" ${!ready ? 'disabled' : ''} class="px-10 py-3 rounded-xl font-black text-xl transition ${
+            ready ? 'bg-gradient-to-b from-[#8b261d] to-[#631811] text-[#f4d68c] border border-[#f4d68c] shadow-[0_4px_0_#3b281c] cursor-pointer' : 'bg-[#dfd0b4] text-[#8a7560] cursor-not-allowed'
+          }">✓ 確認順序</button>
+        </div>
+      `;
+    }
+    function toggleOrderCard(idx) {
+      if (state.questionFinished) return;
+      SoundFX.click();
+      const pos = state.orderSelected.indexOf(idx);
+      if (pos !== -1) state.orderSelected.splice(pos, 1);
+      else state.orderSelected.push(idx);
+      renderOrderUI();
+    }
+    function clearOrderSelection() {
+      if (state.questionFinished) return;
+      SoundFX.click();
+      state.orderSelected = [];
+      renderOrderUI();
+    }
+    function checkOrderAnswer() {
+      if (state.questionFinished) return;
+      const ok = state.orderSelected.every((sIdx, step) => state.orderShuffledItems[sIdx].origIdx === step);
+      ok ? handleCorrectAnswer() : handleWrongAnswer('❌ 列車情節順序不太對喔！');
+    }
+
+    /* =========================================================================
+       12. 答對（閃電秒殺＋連勝加成＋浦口大搶案）、答錯（攔截搶答）、重置本站
+    ========================================================================= */
+    function handleCorrectAnswer() {
+      stopTimer();
+      SoundFX.correct();
+      state.questionFinished = true;
+
+      const t = state.teams[state.activeTeam];
+      const q = state.currentQ;
+      const card = state.currentSecret;
+
+      const basePts = (card && !state.isIntercept) ? card.winPts : 100;
+      const elapsed = state.timerTotal - state.timerVal;
+      const speedBonus = (!state.isIntercept && elapsed <= 5) ? 50 : 0;
+
+      t.combo++;
+      t.correctCount++;
+      if (t.combo > t.maxCombo) t.maxCombo = t.combo;
+      const comboBonus = t.combo >= 2 ? Math.min(150, (t.combo - 1) * 50) : 0;
+
+      if (speedBonus > 0) t.fastKills++;
+
+      const totalGain = basePts + speedBonus + comboBonus;
+      t.score += totalGain;
+      state.completedMap[state.currentIdx] = { teamId: state.activeTeam, status: 'correct' };
+
+      renderScoreboard();
+      updateModalTeamBadge();
+      spawnCombatFloat(`+${totalGain}！`, '#f4d68c');
+      launchConfetti(26);
+
+      // 高光全螢幕大字幕與戰報
+      let bonusDesc = [];
+      if (speedBonus > 0) bonusDesc.push('⚡閃電秒殺+50');
+      if (comboBonus > 0) bonusDesc.push(`🔥${t.combo}連勝+${comboBonus}`);
+
+      if (speedBonus > 0) {
+        showBigCallout('⚡ 閃電秒殺！', `${t.name} 五秒內極速破關，狂拿 +${totalGain} 分！`, 'bg-gradient-to-r from-[#28463b] via-[#b58b4b] to-[#28463b]');
+        addBattleLog(`⚡ ${t.name} 在【${q.stationName}】閃電秒殺！狂拿 +${totalGain} 分！`);
+      } else if (t.combo >= 2) {
+        showBigCallout(`🔥 ${t.combo} 連勝狂熱！`, `${t.name} 氣勢如虹，額外再加 +${comboBonus} 分！`, 'bg-gradient-to-r from-[#8b261d] via-[#b57c24] to-[#8b261d]');
+        addBattleLog(`🔥 ${t.name} 達成 ${t.combo} 連勝！總分來到 ${t.score} 分！`);
+      } else {
+        addBattleLog(`✅ ${t.name} 成功攻克【${q.stationName}】獲得 +${totalGain} 分！`);
+      }
+
+      const fb = document.getElementById('modal-feedback-area');
+      fb.className = 'rounded-xl p-4 md:p-5 border-2 border-[#2d6a4f] bg-[#d7e6dc] space-y-3';
+      fb.classList.remove('hidden');
+      document.getElementById('feedback-title').innerHTML = `
+        <span class="text-[#28463b]">🎉 ${t.name}${state.isIntercept ? '攔截成功' : '答對了'}！獲得 +${totalGain} 分 ${bonusDesc.length ? `（${bonusDesc.join('、')}）` : ''}</span>
+      `;
+      document.getElementById('feedback-paragraph-tag').textContent = q.paragraph;
+      document.getElementById('feedback-quote-text').innerHTML = q.quote;
+      document.getElementById('feedback-quote-box').classList.remove('hidden');
+      document.getElementById('wrong-action-buttons').classList.add('hidden');
+      document.getElementById('intercept-banner').classList.add('hidden');
+      document.getElementById('btn-next-round').classList.remove('hidden');
+      document.getElementById('btn-close-cancel').classList.add('hidden');
+
+      // 若為【浦口大搶案】且非攔截，彈出搶劫名單
+      if (card && card.robOnWin && !state.isIntercept) {
+        setTimeout(() => openRobModal(card.robOnWin), 550);
+      }
+    }
+
+    function openRobModal(amount) {
+      SoundFX.coin();
+      const btns = document.getElementById('rob-target-buttons');
+      btns.innerHTML = state.teams.filter(t => t.id !== state.activeTeam).map(t => `
+        <button onclick="executeRob(${t.id}, ${amount})" class="py-2.5 px-3 rounded-xl font-black text-base text-[#faf3e4] border-2 border-[#f4d68c] hover:scale-105 transition cursor-pointer shadow" style="background-color:${t.color}">
+          ${t.name}（${t.score}分）
+        </button>
+      `).join('');
+      document.getElementById('rob-modal').classList.remove('hidden');
+    }
+
+    function executeRob(victimId, amount) {
+      SoundFX.coin();
+      const thief = state.teams[state.activeTeam];
+      const victim = state.teams[victimId];
+      victim.score -= amount;
+      thief.score += amount;
+      document.getElementById('rob-modal').classList.add('hidden');
+      renderScoreboard();
+      updateModalTeamBadge();
+      showBigCallout('🔫 浦口大搶案！', `${thief.name} 從 ${victim.name} 搶走了 ${amount} 分！`, 'bg-gradient-to-r from-[#6b4610] via-[#8b261d] to-[#6b4610]');
+      addBattleLog(`🔫 ${thief.name} 發動【浦口大搶案】，從 ${victim.name} 搶走 ${amount} 分！`);
+    }
+
+    function handleWrongAnswer(msg) {
+      stopTimer();
+      SoundFX.wrong();
+      triggerScreenShake();
+      state.questionFinished = true;
+
+      if (!state.wrongTeamsThisQ.includes(state.activeTeam)) {
+        state.wrongTeamsThisQ.push(state.activeTeam);
+      }
+
+      const t = state.teams[state.activeTeam];
+      const card = state.currentSecret;
+      const penalty = (card && !state.isIntercept) ? card.losePts : 200;
+
+      const hadCombo = t.combo >= 2;
+      t.combo = 0;
+      t.score -= penalty;
+
+      let extraText = '';
+      if (card && card.allOthersOnWrong && !state.isIntercept) {
+        state.teams.forEach(x => { if (x.id !== state.activeTeam) x.score += card.allOthersOnWrong; });
+        extraText = ` 💸【全場發紅包】其餘 7 組各免費 +${card.allOthersOnWrong} 分！`;
+        addBattleLog(`💸 ${t.name} 答錯觸發【全場發紅包】！自己 -${penalty}，其餘 7 組全體 +${card.allOthersOnWrong}！`);
+      } else {
+        addBattleLog(`💥 ${t.name} 在【${state.currentQ.stationName}】答錯重罰 -${penalty} 分！`);
+      }
+
+      renderScoreboard();
+      updateModalTeamBadge();
+      spawnCombatFloat(`-${penalty}！`, '#ff5252');
+
+      if (hadCombo) {
+        showBigCallout('💔 連勝中斷！', `${t.name} 痛失連勝並倒扣 ${penalty} 分！`, 'bg-gradient-to-r from-[#3a0f0c] via-[#8b261d] to-[#3a0f0c]');
+      }
+
+      const fb = document.getElementById('modal-feedback-area');
+      fb.className = 'rounded-xl p-4 md:p-5 border-2 border-[#a6261c] bg-[#f5dad6] space-y-3';
+      fb.classList.remove('hidden');
+      document.getElementById('feedback-title').innerHTML = `<span class="text-[#8b261d]">${msg}（${t.name} 扣 ${penalty} 分）${extraText}</span>`;
+      document.getElementById('feedback-quote-box').classList.add('hidden');
+      document.getElementById('wrong-action-buttons').classList.remove('hidden');
+    }
+
+    function startInterceptMode() {
+      SoundFX.click();
+      state.isIntercept = true;
+      const banner = document.getElementById('intercept-banner');
+      banner.classList.remove('hidden');
+      const wrap = document.getElementById('intercept-team-buttons');
+      wrap.innerHTML = state.teams.map((t, idx) => {
+        const disabled = state.wrongTeamsThisQ.includes(idx);
+        return `
+          <button onclick="pickInterceptTeam(${idx})" ${disabled ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-lg font-black text-sm transition ${
+            disabled ? 'bg-[#dfd0b4] text-[#8a7560] line-through cursor-not-allowed' : 'text-[#faf3e4] shadow hover:scale-105 cursor-pointer'
+          }" ${disabled ? '' : `style="background-color:${t.color}"`}>
+            ${t.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickInterceptTeam(teamIdx) {
+      SoundFX.click();
+      state.activeTeam = teamIdx;
+      state.questionFinished = false;
+      updateModalTeamBadge();
+      renderScoreboard();
+      document.getElementById('modal-feedback-area').classList.add('hidden');
+      document.getElementById('wrong-action-buttons').classList.add('hidden');
+
+      // 單選題保留劃掉已錯選項；填空/排序清空重來
+      renderInteractiveArea(false);
+
+      state.timerTotal = 15;
+      state.timerVal = 15;
+      state.timerPaused = false;
+      updateTimerUI();
+      startTimer();
+    }
+
+    function revealAnswerAndFinish() {
+      SoundFX.click();
+      stopTimer();
+      state.questionFinished = true;
+      state.completedMap[state.currentIdx] = { teamId: null, status: 'revealed' };
+
+      const q = state.currentQ;
+      const fb = document.getElementById('modal-feedback-area');
+      fb.className = 'rounded-xl p-4 md:p-5 border-2 border-[#28463b] bg-[#d7e6dc] space-y-3';
+      fb.classList.remove('hidden');
+      document.getElementById('feedback-title').innerHTML = `<span class="text-[#28463b]">📖 正確解答：${getReadableAnswer(q)}</span>`;
+      document.getElementById('feedback-paragraph-tag').textContent = q.paragraph;
+      document.getElementById('feedback-quote-text').innerHTML = q.quote;
+      document.getElementById('feedback-quote-box').classList.remove('hidden');
+      document.getElementById('wrong-action-buttons').classList.add('hidden');
+      document.getElementById('intercept-banner').classList.add('hidden');
+      document.getElementById('btn-next-round').classList.remove('hidden');
+      document.getElementById('btn-close-cancel').classList.add('hidden');
+    }
+
+    function resetCurrentStation() {
+      SoundFX.click();
+      delete state.completedMap[state.currentIdx];
+      document.getElementById('question-modal').classList.add('hidden');
+      renderRailwayMap();
+      showToast(`📰 已重置【${state.currentQ.num}・${state.currentQ.stationName}】站，可隨時重新挑戰！`);
+    }
+
+    function closeModalWithoutFinish() {
+      SoundFX.click();
+      stopTimer();
+      document.getElementById('question-modal').classList.add('hidden');
+    }
+
+    function finishAndCloseModal() {
+      SoundFX.click();
+      stopTimer();
+      document.getElementById('question-modal').classList.add('hidden');
+      state.activeTeam = (state.activeTeam + 1) % 8;
+      renderScoreboard();
+      renderRailwayMap();
+
+      if (Object.keys(state.completedMap).length >= 16) {
+        setTimeout(() => showAwardScreen(), 400);
+      }
+    }
+
+    /* =========================================================================
+       13. 音樂台、確認框與民國金榜頒獎典禮
+    ========================================================================= */
+    function toggleSoundFX() {
+      SoundFX.enabled = !SoundFX.enabled;
+      const btn = document.getElementById('panel-sfx-btn');
+      if (btn) btn.textContent = SoundFX.enabled ? '🔊 音效：開' : '🔇 音效：關';
+      if (SoundFX.enabled) SoundFX.click();
+    }
+    function openMusicPanel() { SoundFX.click(); BGMManager.syncUI(); document.getElementById('music-panel-modal').classList.remove('hidden'); }
+    function closeMusicPanel() { SoundFX.click(); document.getElementById('music-panel-modal').classList.add('hidden'); }
+
+    function openConfirmDialog(action) {
+      SoundFX.click();
+      const okBtn = document.getElementById('confirm-ok-btn');
+      if (action === 'award') {
+        document.getElementById('confirm-icon').textContent = '🏆';
+        document.getElementById('confirm-title').textContent = '確定要結算進入民國金榜嗎？';
+        document.getElementById('confirm-desc').textContent = '將依目前八組總分頒發狀元、榜眼、探花與趣味稱號。';
+        okBtn.onclick = () => { closeConfirmDialog(); showAwardScreen(); };
+      } else {
+        document.getElementById('confirm-icon').textContent = '🚂';
+        document.getElementById('confirm-title').textContent = '確定要重新開局嗎？';
+        document.getElementById('confirm-desc').textContent = '目前分數、車站進度與密電分布將會重新洗牌。';
+        okBtn.onclick = () => { closeConfirmDialog(); resetFullGame(); };
+      }
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmDialog() { SoundFX.click(); document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    function showAwardScreen() {
+      SoundFX.fanfare();
+      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+      const podium = [
+        { team: sorted[1], title: '🥈 榜眼', h: 'h-32', bg: 'from-[#e8d5b5] to-[#cbb186]', border: 'border-[#594230]' },
+        { team: sorted[0], title: '🥇 狀元', h: 'h-44', bg: 'from-[#f4d68c] to-[#b58b4b]', border: 'border-[#631811]' },
+        { team: sorted[2], title: '🥉 探花', h: 'h-24', bg: 'from-[#e6b8ad] to-[#8b261d]', border: 'border-[#3b281c]' }
+      ];
+      document.getElementById('podium-area').innerHTML = podium.map(p => `
+        <div class="flex flex-col items-center">
+          <div class="text-xl md:text-2xl font-black text-[#8b261d] mb-1">${p.title}</div>
+          <div class="px-4 py-1 rounded text-[#faf3e4] font-black text-lg shadow mb-2 border border-[#b58b4b]" style="background-color:${p.team.color}">${p.team.name}</div>
+          <div class="w-full ${p.h} rounded-t-xl bg-gradient-to-b ${p.bg} border-t-4 border-x-4 ${p.border} flex flex-col items-center justify-center shadow-lg">
+            <div class="text-3xl md:text-4xl font-black text-[#221a14]">${p.team.score}</div>
+            <div class="text-xs font-bold text-[#221a14]/80">分</div>
+          </div>
+        </div>
+      `).join('');
+
+      const fastKing = [...state.teams].sort((a, b) => b.fastKills - a.fastKills)[0];
+      const comboKing = [...state.teams].sort((a, b) => b.maxCombo - a.maxCombo)[0];
+      const trapKing = [...state.teams].sort((a, b) => b.trapsHit - a.trapsHit)[0];
+
+      document.getElementById('fun-titles-area').innerHTML = `
+        <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3">
+          <div class="text-xs font-black text-[#28463b]">⚡ 閃電秒殺王</div>
+          <div class="text-xl font-black text-[#221a14] mt-0.5">${fastKing.fastKills > 0 ? `${fastKing.name}（${fastKing.fastKills}次）` : '從缺'}</div>
+        </div>
+        <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3">
+          <div class="text-xs font-black text-[#8b261d]">🔥 最高連勝王</div>
+          <div class="text-xl font-black text-[#221a14] mt-0.5">${comboKing.maxCombo > 0 ? `${comboKing.name}（${comboKing.maxCombo}連勝）` : '從缺'}</div>
+        </div>
+        <div class="bg-[#e8d5b5] border-2 border-[#b58b4b] rounded-xl p-3">
+          <div class="text-xs font-black text-[#a6261c]">💣 最慘踩雷王</div>
+          <div class="text-xl font-black text-[#221a14] mt-0.5">${trapKing.trapsHit > 0 ? `${trapKing.name}（踩雷${trapKing.trapsHit}次）` : '全員平安'}</div>
+        </div>
+      `;
+
+      document.getElementById('full-ranking').innerHTML = sorted.map((t, idx) => `
+        <div class="flex items-center justify-between bg-[#faf3e4] px-3 py-2 rounded-lg border border-[#b58b4b]">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-[#28463b] text-[#f4d68c] font-black text-xs flex items-center justify-center">${idx + 1}</span>
+            <span class="px-2 py-0.5 rounded text-[#faf3e4] font-black text-xs" style="background-color:${t.color}">${t.name}</span>
+          </div>
+          <span class="font-black text-lg text-[#221a14]">${t.score} 分</span>
+        </div>
+      `).join('');
+
+      document.getElementById('award-screen').classList.remove('hidden');
+      launchConfetti(65);
+    }
+
+    function backToBoardFromAward() { SoundFX.click(); document.getElementById('award-screen').classList.add('hidden'); }
+
+    function launchConfetti(count = 40) {
+      const colors = ['#8b261d', '#b58b4b', '#28463b', '#2d6a4f', '#f4d68c', '#a6261c'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (Math.random() * 9 + 7) + 'px';
+        el.style.height = (Math.random() * 13 + 7) + 'px';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.animationDuration = (Math.random() * 1.8 + 1.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+  </script>
+</body>
+</html>
